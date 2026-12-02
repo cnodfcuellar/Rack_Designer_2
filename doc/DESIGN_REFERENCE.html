@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RACK Designer Next — Referencia visual de DESIGN.md</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   TOKENS — copiados literalmente de .agents/DESIGN.md v2.0.1
+   ============================================================ */
+:root {
+  /* Colors */
+  --bg-main:      #0b0f19;
+  --bg-card1:     #151c2e;
+  --bg-card2:     #1e293b;
+  --bg-panel:     #0f1524;
+  --border:       #2a3441;
+  --border-hover: #3b4b5e;
+  --border-highlight: #4a5b73;
+  --accent:       #38bdf8;
+  --accent-glow:  rgba(56, 189, 248, 0.15);
+  --text-primary:   #f0f4ff;
+  --text-secondary: #8b9ab8;
+  --text-muted:     #94a3b8;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger:  #f43f5e;
+
+  /* Hardware (regla de modo claro: variables dedicadas) */
+  --hardware-base: #1a2235;
+  --hardware-rail: #171f30;
+
+  /* Typography */
+  --font-ui:   'Outfit', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --text-xs: 10px;  --text-sm: 11px; --text-base: 12px;
+  --text-md: 13px;  --text-lg: 14px; --text-xl: 16px;
+  --lcd-mini: 7px;  --lcd-normal: 8px;
+
+  /* Rounded */
+  --r-xs: 2px; --r-sm: 4px; --r-md: 6px; --r-lg: 8px;
+
+  /* Spacing */
+  --s-xxs: 2px; --s-xs: 4px; --s-sm: 8px; --s-md: 12px; --s-lg: 16px; --s-xl: 24px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--bg-main);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================================
+   REGLA MATEMÁTICA DE LOS 24px
+   Todo control interactivo: 24px, border-box, inline-flex centrado.
+   ============================================================ */
+.btn-primary, .btn-secondary, .tab-pill, .btn-cancel, .btn-confirm,
+input[type="text"], input[type="number"], input[type="password"], select {
+  height: 24px !important;
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  border-radius: var(--r-md);
+  padding: 0 10px;
+  cursor: pointer;
+  transition: border-color .15s, background .15s, color .15s;
+}
+
+.btn-primary {
+  background: var(--accent-glow);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  font-weight: 600;
+}
+.btn-primary:hover { background: rgba(56,189,248,.25); }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+.btn-secondary:hover { border-color: var(--border-hover); color: var(--text-primary); }
+
+.btn-cancel {
+  background: transparent; color: var(--text-secondary); border: 1px solid var(--border);
+}
+.btn-confirm {
+  background: var(--accent-glow); color: var(--accent); border: 1px solid var(--accent); font-weight: 600;
+}
+
+/* Inputs: padding y line-height exactos para no recortar el texto */
+input[type="text"], input[type="number"], input[type="password"], select {
+  justify-content: flex-start !important;
+  background: var(--bg-card1);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  padding: 0 8px !important;
+  line-height: 22px !important;
+  font-family: var(--font-mono);
+  outline: none;
+}
+input:focus, select:focus { border-color: var(--accent); }
+input::placeholder { color: var(--text-muted); }
+
+.tab-pill {
+  border: none; background: transparent; color: var(--text-muted);
+}
+.tab-pill:hover { color: var(--text-primary); }
+.tab-pill.active {
+  background: var(--accent-glow); color: var(--accent); font-weight: 600;
+}
+.tab-pill .count {
+  font-family: var(--font-mono); font-size: var(--text-xs);
+  color: var(--text-muted); margin-left: 6px;
+}
+.tab-pill.active .count { color: var(--accent); }
+
+/* ============================================================
+   ESTRUCTURA DE LA PÁGINA DE REFERENCIA
+   ============================================================ */
+.wrap { max-width: 1180px; margin: 0 auto; padding: var(--s-xl); }
+
+.topbar {
+  height: 56px;
+  display: flex; align-items: center; gap: var(--s-md);
+  padding: 0 var(--s-lg);
+  background: var(--bg-card1);
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 10;
+}
+.brand {
+  font-size: var(--text-md); font-weight: 700; letter-spacing: .4px;
+  color: var(--text-primary); text-transform: uppercase;
+  display: flex; align-items: center; gap: var(--s-sm);
+}
+.brand .dot { width: 8px; height: 8px; border-radius: var(--r-xs); background: var(--accent); }
+.brand .sub {
+  font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 400;
+  color: var(--text-muted); text-transform: none; letter-spacing: 0;
+}
+.spacer { flex: 1; }
+
+.title-block { padding: var(--s-xl) 0 var(--s-lg); border-bottom: 1px solid var(--border); }
+.title-block h1 { font-size: var(--text-xl); font-weight: 700; letter-spacing: .2px; }
+.title-block p { color: var(--text-secondary); font-size: var(--text-md); margin-top: var(--s-xs); }
+.title-block .meta {
+  margin-top: var(--s-md); display: flex; gap: var(--s-sm); flex-wrap: wrap;
+}
+
+section { margin-top: var(--s-xl); }
+section > h2 {
+  font-size: var(--text-lg); font-weight: 600; color: var(--text-primary);
+  display: flex; align-items: center; gap: var(--s-sm); margin-bottom: var(--s-md);
+}
+section > h2::before {
+  content: ""; width: 3px; height: 14px; background: var(--accent); border-radius: 1px;
+}
+.hint { color: var(--text-muted); font-size: var(--text-sm); margin-bottom: var(--s-md); }
+
+.panel {
+  background: var(--bg-card1);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: var(--s-lg);
+}
+.row { display: flex; gap: var(--s-sm); flex-wrap: wrap; align-items: center; }
+.stack { display: flex; flex-direction: column; gap: var(--s-sm); }
+
+/* ============================================================
+   PALETA
+   ============================================================ */
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--s-sm); }
+.swatch {
+  border: 1px solid var(--border); border-radius: var(--r-md); overflow: hidden;
+  background: var(--bg-card1);
+}
+.swatch .chip { height: 44px; }
+.swatch .data { padding: 6px 8px; }
+.swatch .name { font-size: var(--text-xs); color: var(--text-secondary); text-transform: uppercase; letter-spacing: .5px; }
+.swatch .hex { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--text-primary); }
+
+/* ============================================================
+   TIPOGRAFÍA
+   ============================================================ */
+.type-row {
+  display: grid; grid-template-columns: 64px 1fr 150px;
+  align-items: baseline; gap: var(--s-md);
+  padding: 6px 0; border-bottom: 1px solid var(--border);
+}
+.type-row:last-child { border-bottom: none; }
+.type-row .tag { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-muted); }
+.type-row .spec { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-muted); text-align: right; }
+
+/* ============================================================
+   TABLA
+   ============================================================ */
+table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+thead th {
+  text-align: left; padding: 6px 8px; height: 24px;
+  background: var(--bg-card2); color: var(--text-secondary);
+  font-size: var(--text-xs); text-transform: uppercase; letter-spacing: .6px; font-weight: 600;
+  border-bottom: 1px solid var(--border);
+}
+tbody td { padding: 5px 8px; border-bottom: 1px solid var(--border); color: var(--text-secondary); }
+tbody tr:hover td { background: var(--bg-card2); color: var(--text-primary); }
+.mono { font-family: var(--font-mono); color: var(--text-primary); }
+.u-badge {
+  font-family: var(--font-mono); font-size: var(--text-xs);
+  background: var(--bg-card2); border: 1px solid var(--border);
+  border-radius: var(--r-xs); padding: 1px 4px; color: var(--text-secondary);
+}
+
+/* ============================================================
+   BADGES Y ESTADOS
+   ============================================================ */
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  height: 18px; padding: 0 6px; border-radius: var(--r-sm);
+  font-size: var(--text-xs); font-weight: 500;
+  border: 1px solid transparent;
+}
+.badge .led { width: 5px; height: 5px; border-radius: 50%; }
+.badge.ok    { background: rgba(16,185,129,.12); color: var(--success); border-color: rgba(16,185,129,.35); }
+.badge.ok .led    { background: var(--success); }
+.badge.warn  { background: rgba(245,158,11,.12); color: var(--warning); border-color: rgba(245,158,11,.35); }
+.badge.warn .led  { background: var(--warning); }
+.badge.down  { background: rgba(244,63,94,.12);  color: var(--danger);  border-color: rgba(244,63,94,.35); }
+.badge.down .led  { background: var(--danger); }
+
+/* ============================================================
+   TOGGLE — CSS puro, sin checkbox nativo (regla del documento)
+   ============================================================ */
+.toggle { display: inline-flex; align-items: center; gap: var(--s-sm); cursor: pointer; font-size: var(--text-sm); color: var(--text-secondary); }
+.toggle input { position: absolute; opacity: 0; pointer-events: none; }
+.toggle .track {
+  width: 30px; height: 16px; border-radius: 9999px;
+  background: var(--bg-main); border: 1px solid var(--border);
+  position: relative; transition: border-color .15s, background .15s;
+}
+.toggle .knob {
+  position: absolute; top: 2px; left: 2px; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--text-muted); transition: transform .15s, background .15s;
+}
+.toggle input:checked + .track { background: var(--accent-glow); border-color: var(--accent); }
+.toggle input:checked + .track .knob { transform: translateX(14px); background: var(--accent); }
+
+/* ============================================================
+   ELEVACIÓN — 4 niveles, sin sombras
+   ============================================================ */
+.levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--s-md); }
+.level {
+  border-radius: var(--r-md); padding: var(--s-md); min-height: 96px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.level .n { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-muted); }
+.level .d { font-size: var(--text-sm); color: var(--text-secondary); }
+.level-0 { background: var(--bg-main); border: 1px solid var(--border); }
+.level-1 { background: var(--bg-card1); border: 1px solid var(--border); }
+.level-2 { background: var(--bg-card2); border: 1px solid var(--border); }
+.level-3 { background: var(--bg-card1); border: 1px solid var(--accent); }
+
+/* ============================================================
+   MODAL DE EJEMPLO — bg-card1 + borde de acento
+   ============================================================ */
+.modal-demo {
+  background: var(--bg-card1); border: 1px solid var(--accent);
+  border-radius: var(--r-md); max-width: 420px; overflow: hidden;
+}
+.modal-head {
+  height: 32px; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--s-md); border-bottom: 1px solid var(--border);
+  font-size: var(--text-sm); font-weight: 600;
+}
+.modal-head .x { color: var(--text-muted); cursor: pointer; font-size: var(--text-md); }
+.modal-head .x:hover { color: var(--danger); }
+.modal-body { padding: var(--s-md); display: flex; flex-direction: column; gap: var(--s-md); }
+.field { display: flex; flex-direction: column; gap: var(--s-xs); }
+.field label { font-size: var(--text-xs); color: var(--text-secondary); text-transform: uppercase; letter-spacing: .5px; }
+.field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-md); }
+.modal-foot {
+  display: flex; justify-content: flex-end; gap: var(--s-sm);
+  padding: var(--s-md); border-top: 1px solid var(--border);
+}
+
+/* ============================================================
+   MUESTRA DE RACK — textos LCD fuera de la escala (7-8px)
+   ============================================================ */
+.rack-demo {
+  background: var(--hardware-base); border: 1px solid var(--border);
+  border-radius: var(--r-sm); overflow: hidden; max-width: 420px;
+}
+.rack-units { display: flex; flex-direction: column; }
+.rack-u { height: 24px; display: flex; align-items: center; gap: 6px; padding: 0 6px; border-bottom: 1px solid rgba(255,255,255,.04); }
+.rack-u .u-num {
+  font-family: var(--font-mono); font-size: var(--lcd-mini); color: var(--text-muted);
+  width: 14px; flex-shrink: 0;
+}
+.device {
+  flex: 1; height: 18px; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 6px; background: var(--hardware-rail); border: 1px solid var(--border);
+  border-radius: 2px;
+}
+.device .dname { font-size: var(--lcd-mini); color: var(--text-secondary); letter-spacing: .3px; text-transform: uppercase; }
+.device .dstat { display: flex; gap: 3px; align-items: center; }
+.device .led { width: 4px; height: 4px; border-radius: 50%; }
+.led-g { background: var(--success); }
+.led-a { background: var(--warning); }
+.led-r { background: var(--danger); }
+.device .ports { font-family: var(--font-mono); font-size: var(--lcd-mini); color: var(--text-muted); }
+
+/* ============================================================
+   NOTA FINAL
+   ============================================================ */
+.note {
+  margin-top: var(--s-xl); padding: var(--s-md) var(--s-lg);
+  background: var(--bg-card1); border: 1px solid var(--border);
+  border-left: 3px solid var(--accent); border-radius: var(--r-md);
+  color: var(--text-secondary); font-size: var(--text-sm); line-height: 1.7;
+}
+.note b { color: var(--text-primary); }
+.note code { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--accent); }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand"><span class="dot"></span>RACK Designer <span class="sub">// console v2</span></div>
+  <div class="spacer"></div>
+  <button class="tab-pill active">Físico</button>
+  <button class="tab-pill">Topología <span class="count">18</span></button>
+  <button class="tab-pill">Datos</button>
+  <button class="btn-secondary">Exportar</button>
+  <button class="btn-primary">+ Nuevo Rack</button>
+</header>
+
+<div class="wrap">
+
+  <div class="title-block">
+    <h1>Referencia visual — cómo debe verse la interfaz</h1>
+    <p>Implementación de los tokens y reglas de <span class="mono">.agents/DESIGN.md</span> v2.0.1. Sin sombras, sin emojis, sin degradados. Todo control mide 24px.</p>
+    <div class="meta">
+      <span class="badge ok"><span class="led"></span>24px estricto</span>
+      <span class="badge ok"><span class="led"></span>Flat design</span>
+      <span class="badge warn"><span class="led"></span>Cian #38bdf8</span>
+      <span class="badge down"><span class="led"></span>Sin emojis</span>
+    </div>
+  </div>
+
+  <!-- ================= PALETA ================= -->
+  <section>
+    <h2>Paleta</h2>
+    <p class="hint">Superficie abisal, dos niveles de tarjeta y un único acento técnico.</p>
+    <div class="swatches">
+      <div class="swatch"><div class="chip" style="background:#0b0f19"></div><div class="data"><div class="name">bg-main</div><div class="hex">#0b0f19</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#151c2e"></div><div class="data"><div class="name">bg-card1</div><div class="hex">#151c2e</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#1e293b"></div><div class="data"><div class="name">bg-card2</div><div class="hex">#1e293b</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#0f1524"></div><div class="data"><div class="name">bg-panel</div><div class="hex">#0f1524</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#2a3441"></div><div class="data"><div class="name">border</div><div class="hex">#2a3441</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#38bdf8"></div><div class="data"><div class="name">accent</div><div class="hex">#38bdf8</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#10b981"></div><div class="data"><div class="name">success</div><div class="hex">#10b981</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#f59e0b"></div><div class="data"><div class="name">warning</div><div class="hex">#f59e0b</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#f43f5e"></div><div class="data"><div class="name">danger</div><div class="hex">#f43f5e</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#f0f4ff"></div><div class="data"><div class="name">text-primary</div><div class="hex">#f0f4ff</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#8b9ab8"></div><div class="data"><div class="name">text-secondary</div><div class="hex">#8b9ab8</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#94a3b8"></div><div class="data"><div class="name">text-muted</div><div class="hex">#94a3b8</div></div></div>
+    </div>
+  </section>
+
+  <!-- ================= TIPOGRAFÍA ================= -->
+  <section>
+    <h2>Tipografía</h2>
+    <p class="hint">Escala reducida 2px respecto a la web estándar. Base 12px, nunca 16px. JetBrains Mono para todo dato técnico.</p>
+    <div class="panel">
+      <div class="type-row"><span class="tag">xl</span><span style="font-size:16px">Consola de datacenter</span><span class="spec">16px / 1.5</span></div>
+      <div class="type-row"><span class="tag">lg</span><span style="font-size:14px">Consola de datacenter</span><span class="spec">14px / 1.5</span></div>
+      <div class="type-row"><span class="tag">md</span><span style="font-size:13px">Consola de datacenter</span><span class="spec">13px / 1.4</span></div>
+      <div class="type-row"><span class="tag">base</span><span style="font-size:12px">Consola de datacenter</span><span class="spec">12px / 1.4</span></div>
+      <div class="type-row"><span class="tag">sm</span><span style="font-size:11px">Consola de datacenter</span><span class="spec">11px / 1.3</span></div>
+      <div class="type-row"><span class="tag">xs</span><span style="font-size:10px">CONSOLA DE DATACENTER</span><span class="spec">10px / 1.2</span></div>
+      <div class="type-row"><span class="tag">mono</span><span class="mono" style="font-size:12px">192.168.10.24 · AA:BB:CC:01</span><span class="spec">JetBrains Mono</span></div>
+    </div>
+  </section>
+
+  <!-- ================= CONTROLES 24px ================= -->
+  <section>
+    <h2>Controles — la regla de los 24px</h2>
+    <p class="hint">Todos los controles comparten altura, centrado y radio. Los inputs llevan padding 0 8px y line-height 22px para que el texto no se recorte.</p>
+    <div class="panel stack">
+      <div class="row">
+        <button class="btn-primary">Guardar cambios</button>
+        <button class="btn-secondary">Cancelar</button>
+        <button class="btn-cancel">Descartar</button>
+        <button class="btn-confirm">Confirmar</button>
+      </div>
+      <div class="row">
+        <button class="tab-pill active">Servidores</button>
+        <button class="tab-pill">Redes</button>
+        <button class="tab-pill">Almacenamiento</button>
+        <button class="tab-pill">Energía</button>
+      </div>
+      <div class="row">
+        <input type="text" placeholder="Buscar equipo…" style="width:220px">
+        <select style="width:170px">
+          <option>Rack 101 · Borde</option>
+          <option>Rack 102 · Cómputo</option>
+        </select>
+        <input type="number" value="42" style="width:90px">
+        <label class="toggle"><input type="checkbox" checked><span class="track"><span class="knob"></span></span>Modo Dios</label>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TABLA ================= -->
+  <section>
+    <h2>Tabla de inventario</h2>
+    <p class="hint">Direcciones y puertos en monoespaciada. Cabecera a 24px, filas compactas, hover por color de superficie.</p>
+    <div class="panel" style="padding:0;overflow:hidden">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:56px">U</th><th>Equipo</th><th>Dirección IP</th><th>Puertos</th><th>VLAN</th><th>Energía</th><th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="u-badge">U42</span></td>
+            <td>Switch Core 2U (10G/40G)</td>
+            <td class="mono">10.0.0.2</td>
+            <td class="mono">Te1/0/48</td>
+            <td class="mono">10</td>
+            <td class="mono">450 W</td>
+            <td><span class="badge ok"><span class="led"></span>Activo</span></td>
+          </tr>
+          <tr>
+            <td><span class="u-badge">U40</span></td>
+            <td>Servidor Rack 2U · Virtualización</td>
+            <td class="mono">10.0.20.11</td>
+            <td class="mono">eth0 · eth1</td>
+            <td class="mono">20</td>
+            <td class="mono">500 W</td>
+            <td><span class="badge ok"><span class="led"></span>Activo</span></td>
+          </tr>
+          <tr>
+            <td><span class="u-badge">U38</span></td>
+            <td>Cabina SAN 4U · Alta disponibilidad</td>
+            <td class="mono">10.0.50.5</td>
+            <td class="mono">fc0 · fc1</td>
+            <td class="mono">50</td>
+            <td class="mono">600 W</td>
+            <td><span class="badge warn"><span class="led"></span>Degradado</span></td>
+          </tr>
+          <tr>
+            <td><span class="u-badge">U36</span></td>
+            <td>Firewall UTM 1U</td>
+            <td class="mono">10.0.99.1</td>
+            <td class="mono">port1 · port2</td>
+            <td class="mono">99</td>
+            <td class="mono">85 W</td>
+            <td><span class="badge down"><span class="led"></span>Sin enlace</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= ELEVACIÓN ================= -->
+  <section>
+    <h2>Elevación — profundidad sin sombras</h2>
+    <p class="hint">La jerarquía se construye con color de superficie y borde. Ningún nivel usa box-shadow.</p>
+    <div class="levels">
+      <div class="level level-0"><span class="n">NIVEL 0</span><span class="d">Canvas físico y topológico</span></div>
+      <div class="level level-1"><span class="n">NIVEL 1</span><span class="d">Sidebars, toolbars, cabeceras</span></div>
+      <div class="level level-2"><span class="n">NIVEL 2</span><span class="d">Tarjetas internas, hover</span></div>
+      <div class="level level-3"><span class="n">MODAL</span><span class="d">Card 1 + borde de acento</span></div>
+    </div>
+  </section>
+
+  <!-- ================= MODAL ================= -->
+  <section>
+    <h2>Modal de edición</h2>
+    <p class="hint">Fondo opaco, borde de acento, sin transparencias. Formularios en retícula de dos columnas.</p>
+    <div class="modal-demo">
+      <div class="modal-head"><span>Editar equipo</span><span class="x">✕</span></div>
+      <div class="modal-body">
+        <div class="field">
+          <label>Nombre del equipo</label>
+          <input type="text" value="Servidor Rack 2U · Virtualización">
+        </div>
+        <div class="field-grid">
+          <div class="field"><label>Dirección IP</label><input type="text" value="10.0.20.11"></div>
+          <div class="field"><label>Dirección MAC</label><input type="text" value="AA:BB:CC:01:24:7F"></div>
+          <div class="field"><label>Unidad inicial</label><input type="number" value="40"></div>
+          <div class="field"><label>Altura (U)</label><input type="number" value="2"></div>
+        </div>
+        <div class="field">
+          <label>Notas</label>
+          <input type="text" value="Dual Xeon/EPYC, 8x SFF, 4x 10GbE SFP+">
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-secondary">Cancelar</button>
+        <button class="btn-primary">Guardar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RACK ================= -->
+  <section>
+    <h2>Muestra de rack — textos LCD blindados</h2>
+    <p class="hint">Dentro del hardware la tipografía queda fuera de la escala global: 7-8px fijos, sin excepción, para que la simulación no se deforme.</p>
+    <div class="rack-demo">
+      <div class="rack-units">
+        <div class="rack-u"><span class="u-num">42</span><div class="device"><span class="dname">Switch Core 2U</span><span class="dstat"><span class="ports">48P · 10G</span><span class="led led-g"></span></span></div></div>
+        <div class="rack-u"><span class="u-num">41</span><div class="device" style="visibility:hidden"></div></div>
+        <div class="rack-u"><span class="u-num">40</span><div class="device"><span class="dname">Servidor 2U · ESXi</span><span class="dstat"><span class="ports">2x10G · 500W</span><span class="led led-g"></span></span></div></div>
+        <div class="rack-u"><span class="u-num">39</span><div class="device" style="visibility:hidden"></div></div>
+        <div class="rack-u"><span class="u-num">38</span><div class="device"><span class="dname">SAN 4U · HA</span><span class="dstat"><span class="ports">FC · 600W</span><span class="led led-a"></span></span></div></div>
+        <div class="rack-u"><span class="u-num">37</span><div class="device" style="visibility:hidden"></div></div>
+        <div class="rack-u"><span class="u-num">36</span><div class="device"><span class="dname">Firewall UTM 1U</span><span class="dstat"><span class="ports">NGFW · 85W</span><span class="led led-r"></span></span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="note">
+    <b>Qué corregir en el código para llegar a esta referencia:</b><br>
+    1. <code>--accent</code> debe ser <code>#38bdf8</code>, no <code>#0ea5e9</code>.<br>
+    2. <code>--border</code> debe ser <code>#2a3441</code>; faltan <code>--border-hover #3b4b5e</code> y <code>--border-highlight #4a5b73</code>.<br>
+    3. <code>--bg-card1</code> debe ser <code>#151c2e</code> y <code>--bg-card2</code> <code>#1e293b</code>; <code>--bg-panel</code> debe ser opaco <code>#0f1524</code>.<br>
+    4. <code>--danger</code> debe ser <code>#f43f5e</code>, no <code>#ef4444</code>.<br>
+    5. Eliminar <code>--shadow</code> y <code>--shadow-glow</code> si se respeta el diseño plano.
+  </div>
+
+</div>
+</body>
+</html>

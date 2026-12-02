@@ -208,8 +208,8 @@ body.no-animations svg.faceplate-img * {
    FLOOR DEVICES SECTION
    ============================================================ */
 .floor-section {
-  width: 100%;
-  min-width: 584px;
+  width: fit-content;
+  min-width: 280px;
   margin-top: 32px;
   background: var(--bg-card);
   border: 1px dashed var(--border-light);

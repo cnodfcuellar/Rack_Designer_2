@@ -26,6 +26,11 @@ function updateZoomLabel() {
       phys.style.transform = `translate(${px}px, ${py}px)`;
       phys.style.width = '100%';
     }
+    // Sincronizar el área de piso con la nueva disposición de racks
+    // (se necesita un rAF para que el browser recalcule el flex-layout primero)
+    requestAnimationFrame(() => {
+      if (typeof syncFloorSectionWidth === 'function') syncFloorSectionWidth();
+    });
   }
 }
 

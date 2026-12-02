@@ -1,4 +1,33 @@
+## [2026-11-25] Gobernanza — Regla de ámbito de trabajo para asistentes de IA
+
+### 🔒 Ámbito limitado al repositorio
+
+- **`.agents/INSTRUCTIONS.md`:** nueva regla 6 que obliga a trabajar exclusivamente dentro de `Rack_Designer_2`, prohíbe leer o escribir fuera sin autorización previa del usuario, y exige verificar el estado en Git antes de borrar.
+- **`.agents/AGENTS.md`:** sección «Ámbito de trabajo (regla dura)», para que la restricción se cargue al inicio de cada sesión de agente.
+- **`.agents/AGENTS.md`:** consolidado en una sola versión (se eliminó la copia duplicada que arrancaba en la sección «Communication»). Se conservó como base la segunda copia, por ser la más completa y correcta: caché del Service Worker **v52**, 11 planos SVG, sección Testing y Memory Bank. Corregidos además el recuento de scripts (**33**, no 32), el número de módulos de topología (6) y el orden real de carga de `index.html` (`crypto.js`, `faceplates.js`, `rack.js`, `html2canvas.min.js`).
+- **Motivo:** en una sesión de diagnóstico se creó un informe fuera del proyecto (`IA-code\dsh-acl-recovery\`) y se buscaron copias en otro repositorio sin avisar. La regla evita que se repita.
+
+## [2026-10-13] Vista Física — Ancho Dinámico del Área de Equipos de Piso
+
+### 📐 `syncFloorSectionWidth()` — Alineación Automática con Zona de Racks
+
+- **Diagnóstico:** El área `.floor-section` (Equipos de Piso / Periféricos) tenía un `min-width: 584px` hardcodeado e invariante, desacoplado del número de racks presentes en la sala.
+- **Solución Implementada:**
+  - **`js/ui/rack.js`:** Nueva función pública `syncFloorSectionWidth()` que:
+    - Detecta cuántos racks hay en la **primera fila** usando `offsetTop` (correcto con zoom + flex-wrap).
+    - Calcula el ancho total: `firstRowCount × 280px + (firstRowCount - 1) × 48px`.
+    - Aplica `min-width`, `width` y `max-width` al `.floor-section` directamente vía JS.
+    - **Mínimo estricto:** `280px` (1 rack) — nunca más pequeño que un rack.
+    - **Máximo adaptativo:** iguala exactamente la fila de racks visible (respeta zoom y flex-wrap).
+  - Llamada desde `renderPhysical()` vía `requestAnimationFrame` (post-layout del DOM).
+  - Llamada desde el caso de sala vacía (sin racks) vía `requestAnimationFrame`.
+  - **`js/ui/topology/TopologyOrchestrator.js`:** Integrada en `updateZoomLabel()` vía `requestAnimationFrame` para que el área de piso se ajuste al cambiar el zoom (el browser necesita un tick para recalcular el flex-layout antes de leer `offsetTop`).
+  - Integrada en el listener `resize` existente para mantener la alineación al cambiar el tamaño de ventana.
+  - Expuesta como `window.syncFloorSectionWidth` para uso desde consola o tests.
+  - **`css/components/faceplates.css`:** Sustituido `width: 100%; min-width: 584px` por `width: fit-content; min-width: 280px` como valores base CSS (JS los sobreescribe post-render).
+
 ## [2026-10-11] Arquitectura & Documentación — Modernización Integral de la Guía de Arquitectura (v3.0 Master)
+
 
 ### 📐 Reingeniería Editorial de ARCHITECTURE_GUIDE.md
 - **Transformación de Documento a Estándar SAD (Software Architecture Document):**

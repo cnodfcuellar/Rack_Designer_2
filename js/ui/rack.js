@@ -141,6 +141,7 @@ function renderPhysical() {
     container.querySelector('#view-physical-content').appendChild(floorSection);
     bindRackEvents(container, flippedRacks);
     updateZoomLabel();
+    requestAnimationFrame(() => syncFloorSectionWidth());
     return;
   }
 
@@ -178,7 +179,10 @@ function renderPhysical() {
 
   bindRackEvents(container, flippedRacks);
   updateZoomLabel();
-  requestAnimationFrame(() => setTimeout(drawPhysicalCables, 50));
+  requestAnimationFrame(() => {
+    syncFloorSectionWidth();
+    setTimeout(drawPhysicalCables, 50);
+  });
 }
 
 function drawPhysicalCables() {
@@ -1001,9 +1005,56 @@ function renderFloorSection(roomId) {
   return section;
 }
 
+/**
+ * Sincroniza el ancho del área de Equipos de Piso con el ancho real
+ * de la primera fila de racks (respetando el zoom y el flex-wrap).
+ * - Mínimo: 1 rack = 280px
+ * - Máximo: ancho de la primera fila (N racks × 280px + gaps)
+ *
+ * Usa offsetTop para detectar cuántos racks hay en la fila superior,
+ * ya que el CSS zoom + flex-wrap puede reorganizarlos en menos columnas.
+ * Se llama tras cada render físico y tras cada cambio de zoom.
+ */
+function syncFloorSectionWidth() {
+  const RACK_W = 280;   // ancho fijo de .rack-wrapper (rack.css)
+  const RACK_GAP = 48;  // gap entre racks en #racks-area
+  const MIN_W = RACK_W; // mínimo = 1 rack
+
+  const floorSection = document.querySelector('.floor-section');
+  if (!floorSection) return;
+
+  const racksArea = document.getElementById('racks-area');
+  let finalW;
+
+  if (racksArea) {
+    const all = Array.from(
+      racksArea.querySelectorAll('.rack-wrapper:not(#canvas-btn-add-rack)')
+    );
+    if (all.length > 0) {
+      // Detectar cuántos racks hay en la primera fila usando offsetTop.
+      // El flex-wrap reorganiza los racks según el zoom activo,
+      // y offsetTop refleja correctamente esa disposición.
+      const firstRowTop = all[0].offsetTop;
+      const firstRowCount = all.filter(r => r.offsetTop === firstRowTop).length;
+      finalW = firstRowCount * RACK_W + (firstRowCount - 1) * RACK_GAP;
+    } else {
+      finalW = MIN_W;
+    }
+  } else {
+    finalW = MIN_W;
+  }
+
+  finalW = Math.max(MIN_W, finalW);
+  floorSection.style.minWidth = finalW + 'px';
+  floorSection.style.width    = finalW + 'px';
+  floorSection.style.maxWidth = finalW + 'px';
+}
+window.syncFloorSectionWidth = syncFloorSectionWidth;
+
 if (!window._physicalCablesBound) {
   window.addEventListener('resize', () => {
     if (document.getElementById('view-physical') && document.getElementById('view-physical').classList.contains('active')) {
+      syncFloorSectionWidth();
       drawPhysicalCables();
     }
   });
