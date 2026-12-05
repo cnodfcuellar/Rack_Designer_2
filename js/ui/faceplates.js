@@ -279,8 +279,8 @@ function buildRearFaceplate(device, heightPx) {
   for (let i = 0; i < Math.min(plugs, 4); i++) {
     psuHTML += `
       <div style="display:flex; align-items:center; gap:4px; background:rgba(0,0,0,0.5); padding:2px 5px; border-radius:3px; border:1px solid rgba(255,255,255,0.12);" title="Fuente de Alimentación PSU ${i+1}">
-        <div style="width:6px; height:6px; border-radius:50%; background:#10b981; box-shadow:0 0 5px #10b981;"></div>
-        <span style="font-size:9px; font-family:var(--font-mono); color:#94a3b8; font-weight:600;">PSU-${i+1}</span>
+        <div style="width:6px; height:6px; border-radius:50%; background:var(--green); box-shadow:0 0 5px color-mix(in srgb, var(--green) 60%, transparent);"></div>
+        <span style="font-size:9px; font-family:var(--font-mono); color:var(--text-muted); font-weight:600;">PSU-${i+1}</span>
       </div>`;
   }
   
@@ -288,7 +288,7 @@ function buildRearFaceplate(device, heightPx) {
   if (ethernetPorts > 0) {
     netHTML += `<div style="display:flex; gap:2px; align-items:center;" title="${ethernetPorts} puertos LAN traseros">`;
     for (let i = 0; i < Math.min(ethernetPorts, 8); i++) {
-      netHTML += `<div class="rear-port-jack" data-device-id="${device.id}" data-port="Eth${i+1}" style="width:9px; height:7px; background:#0f172a; border:1px solid #38bdf8; border-radius:1px;"></div>`;
+      netHTML += `<div class="rear-port-jack" data-device-id="${device.id}" data-port="Eth${i+1}" style="width:9px; height:7px; background:var(--bg-main); border:1px solid var(--accent); border-radius:1px;"></div>`;
     }
     netHTML += `</div>`;
   }
@@ -297,16 +297,16 @@ function buildRearFaceplate(device, heightPx) {
   const badgeLabel = isDual ? 'TRASERA · DUAL' : 'TRASERA';
 
   return `
-    <div class="faceplate-wrapper rear-faceplate" data-device-id="${device.id}" style="height:${h}px; background:linear-gradient(90deg, #09111e 0%, #132238 50%, #09111e 100%); border:1px solid #1e3a5f; display:flex; align-items:center; justify-content:space-between; padding:0 12px; box-sizing:border-box; position:relative; overflow:hidden;">
+    <div class="faceplate-wrapper rear-faceplate" data-device-id="${device.id}" style="height:${h}px; background:linear-gradient(90deg, var(--hardware-rail) 0%, var(--hardware-base) 50%, var(--hardware-rail) 100%); border:1px solid var(--border-light); display:flex; align-items:center; justify-content:space-between; padding:0 12px; box-sizing:border-box; position:relative; overflow:hidden;">
       <div style="display:flex; align-items:center; gap:8px; z-index:2;">
-        <span style="font-size:9px; font-weight:700; background:rgba(56,189,248,0.18); color:#38bdf8; border:1px solid rgba(56,189,248,0.35); border-radius:3px; padding:1px 5px; font-family:var(--font-mono); letter-spacing:0.5px;">${badgeLabel}</span>
-        <span style="font-size:11px; font-weight:600; color:#cbd5e1; font-family:var(--font-mono); max-width:110px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${devName}">${devName}</span>
+        <span style="font-size:9px; font-weight:700; background:var(--accent-glow); color:var(--accent); border:1px solid color-mix(in srgb, var(--accent) 35%, transparent); border-radius:3px; padding:1px 5px; font-family:var(--font-mono); letter-spacing:0.5px;">${badgeLabel}</span>
+        <span style="font-size:11px; font-weight:600; color:var(--text-primary); font-family:var(--font-mono); max-width:110px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${devName}">${devName}</span>
       </div>
       <div style="display:flex; align-items:center; gap:8px; z-index:2;">
         ${netHTML}
         ${psuHTML}
       </div>
-      <div style="position:absolute; inset:0; opacity:0.04; background-image:radial-gradient(#ffffff 1px, transparent 1px); background-size:6px 6px; pointer-events:none;"></div>
+      <div style="position:absolute; inset:0; opacity:0.04; background-image:radial-gradient(var(--text-primary) 1px, transparent 1px); background-size:6px 6px; pointer-events:none;"></div>
     </div>`;
 }
 
@@ -433,7 +433,7 @@ function buildRearView(rack, devices) {
   return `
     <div class="rack-rear-header">
       <span class="rear-label">Vista Trasera</span>
-      <span style="color:#2a5080; font-size:9px">${totalConns} cable(s)</span>
+      <span style="color:var(--text-muted); font-size:9px">${totalConns} cable(s)</span>
     </div>
     <div class="rack-rear-slots">${slotsHTML}</div>`;
 }

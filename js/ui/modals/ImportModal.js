@@ -905,8 +905,8 @@ function updateImportPreviewUI() {
     tbody.innerHTML = allCombined.slice(0, 30).map(rowObj => {
       const isOk = rowObj.isValid;
       const statusBadge = isOk 
-        ? `<span style="display:inline-flex;align-items:center;gap:3px;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:700;background:rgba(16,185,129,0.15);color:#10b981;"><i class="svg-icon icon-check" style="width:10px;height:10px;"></i> Válido</span>`
-        : `<span style="display:inline-flex;align-items:center;gap:3px;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:700;background:rgba(239,68,68,0.15);color:#ef4444;"><i class="svg-icon icon-x" style="width:10px;height:10px;"></i> Error</span>`;
+        ? `<span style="display:inline-flex;align-items:center;gap:3px;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:700;background:var(--green-glow);color:var(--green);"><i class="svg-icon icon-check" style="width:10px;height:10px;"></i> Válido</span>`
+        : `<span style="display:inline-flex;align-items:center;gap:3px;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:700;background:var(--red-glow);color:var(--red);"><i class="svg-icon icon-x" style="width:10px;height:10px;"></i> Error</span>`;
 
       const msg = rowObj.issues.errors[0] || rowObj.issues.warnings[0] || (rowObj.item.willCreateRack ? 'Rack nuevo a crear' : 'Listo para importar');
       const msgColor = rowObj.issues.errors.length ? '#ef4444' : (rowObj.issues.warnings.length ? '#f59e0b' : 'var(--text-muted)');

@@ -36,12 +36,15 @@ function buildRackFace(rack, devices, side, searchTerm = '') {
   const railHTML = Array.from({length: rack.height}, (_, i) => `<div class="rail-unit">${i + 1}</div>`).join('');
   const titleText = side === 'front' ? escapeHTML(rack.name) : `Vista Trasera`;
   const btnText = side === 'front' ? '<i class="svg-icon icon-rotate" style="width:14px; height:14px;"></i>' : '<i class="svg-icon icon-desktop" style="width:14px; height:14px;"></i>';
+  // El color del rack es dato del usuario; el de la vista trasera es semántico (acento del tema).
+  const dotColor = side === 'rear' ? 'var(--accent)' : escapeHTML(rack.color || 'var(--accent)');
+  const dotGlow  = `color-mix(in srgb, ${dotColor} 53%, transparent)`;
 
   return `
     <div class="rack-card ${side === 'rear' ? 'rear-view' : ''}" data-rack-id="${rack.id}" data-side="${side}">
       <div class="rack-header">
         <div class="rack-title" title="${titleText}">
-          <div class="rack-color-dot" style="background:${side==='rear'?'#3b82f6':escapeHTML(rack.color)}; box-shadow:0 0 6px ${side==='rear'?'#3b82f6':escapeHTML(rack.color)}88"></div>
+          <div class="rack-color-dot" style="background:${dotColor}; box-shadow:0 0 6px ${dotGlow}"></div>
           <span class="title-text" style="${side==='rear'?'color:var(--text-secondary); font-style:italic':''}">${escapeHTML(rack.name)}${side === 'rear' ? ' (Trasera)' : ''}</span>
         </div>
         <div class="rack-hdr-btns" style="position:relative; display:flex; align-items:center; gap:4px;">

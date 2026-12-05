@@ -397,7 +397,7 @@ function renderConnectionsTable(wrap, query) {
       th: '<th>Puerto Origen</th>',
       td: (c, src) => {
         const side = c.sourceSide || (src?.mountSide === 'rear' ? 'rear' : 'front');
-        const sideBadge = src?.mountSide === 'both' ? `<span style="font-size:10px; margin-left:4px; padding:1px 4px; border-radius:3px; background:${side==='rear'?'rgba(59,130,246,0.15)':'rgba(16,185,129,0.15)'}; color:${side==='rear'?'#60a5fa':'#34d399'}; border:1px solid ${side==='rear'?'rgba(59,130,246,0.3)':'rgba(16,185,129,0.3)'};">${side==='rear'?'Trasero':'Frontal'}</span>` : '';
+        const sideBadge = src?.mountSide === 'both' ? `<span style="font-size:10px; margin-left:4px; padding:1px 4px; border-radius:3px; background:${side==='rear'?'var(--accent-glow)':'var(--green-glow)'}; color:${side==='rear'?'var(--accent)':'var(--green)'}; border:1px solid ${side==='rear'?'color-mix(in srgb, var(--accent) 30%, transparent)':'color-mix(in srgb, var(--green) 30%, transparent)'};">${side==='rear'?'Trasero':'Frontal'}</span>` : '';
         return `<td><strong>${escapeHTML(c.sourcePort)}</strong>${sideBadge}</td>`;
       }
     },
@@ -413,7 +413,7 @@ function renderConnectionsTable(wrap, query) {
       th: '<th>Puerto Destino</th>',
       td: (c, src, dst) => {
         const side = c.targetSide || (dst?.mountSide === 'rear' ? 'rear' : 'front');
-        const sideBadge = dst?.mountSide === 'both' ? `<span style="font-size:10px; margin-left:4px; padding:1px 4px; border-radius:3px; background:${side==='rear'?'rgba(59,130,246,0.15)':'rgba(16,185,129,0.15)'}; color:${side==='rear'?'#60a5fa':'#34d399'}; border:1px solid ${side==='rear'?'rgba(59,130,246,0.3)':'rgba(16,185,129,0.3)'};">${side==='rear'?'Trasero':'Frontal'}</span>` : '';
+        const sideBadge = dst?.mountSide === 'both' ? `<span style="font-size:10px; margin-left:4px; padding:1px 4px; border-radius:3px; background:${side==='rear'?'var(--accent-glow)':'var(--green-glow)'}; color:${side==='rear'?'var(--accent)':'var(--green)'}; border:1px solid ${side==='rear'?'color-mix(in srgb, var(--accent) 30%, transparent)':'color-mix(in srgb, var(--green) 30%, transparent)'};">${side==='rear'?'Trasero':'Frontal'}</span>` : '';
         return `<td><strong>${escapeHTML(c.targetPort)}</strong>${sideBadge}</td>`;
       }
     },

@@ -13,6 +13,14 @@ El sistema cuenta ahora con:
 El ciclo activo de propuestas de mejora (`mejoras.md`) ha sido formalmente concluido y archivado en [`doc/doc_md/historico/mejoras_archivadas.md`](../doc/doc_md/historico/mejoras_archivadas.md). El archivo activo de la raíz ha sido eliminado y se retiraron las reglas de recordatorio automático en `.agents/AGENTS.md`.
 
 ## Recent Changes (Octubre 2026)
+- **[2026-11-30] PWA & Design Tokens — Service Worker reparado y acento unificado:**
+  - `service-worker.js`: eliminadas 3 rutas inexistentes del precache (rompían `cache.addAll()` y con ello todo el modo offline), añadidos 5 módulos de arranque que faltaban (`auth/crypto.js`, `modals/Globals.js`, `modals/ImportModal.js`, `topology/TopologySkins.js`, `topology/TopologyOrchestrator.js`), manifiesto corregido a `json/manifest.json`, `ignoreSearch` en `caches.match` y caché **v53**.
+  - `css/variables.css`: `--accent` pasa de `#0ea5e9` a `#38bdf8`, alineado con DESIGN.md y los SVG. `style.css` a `?v=52` y `index.html` a `css/style.css?v=57`.
+- **[2026-11-30] UI & Design System — Colores hardcodeados erradicados:** 18 hex en `js/ui/**` sustituidos por variables semánticas; DESIGN.md corregido (iconos SVG propios en vez de FontAwesome, excepción documentada para colores-dato).
+- **[2026-11-30] Gobernanza — Revisión integral de `.agents/AGENTS.md`:**
+  - Regenerado el manual de agentes contra el código real: 33 scripts, 8 archivos en `js/ui/modals/`, 6 módulos de topología, caché v52, `main.js?v=56`.
+  - Corregidos datos obsoletos: **50 grupos de prueba** (no 25) y estado real **397/398**.
+  - **Deuda conocida entonces:** `M-13` fallaba por una aserción no actualizada tras el cambio de CSS del 2026-10-13 (`min-width: 280px`). **Corregida el mismo 2026-11-30** en ambos runners; la suite está en **398/398**.
 - **[2026-10-11] Arquitectura & Documentación — Modernización Integral de ARCHITECTURE_GUIDE.md (v3.0 Master):**
   - Reestructuración formal como Documento Maestro de Arquitectura de Sistemas (SAD / C4 Model).
   - Eliminación de etiquetas HTML incompatibles (`div`) y reemplazo de ASCII art por diagramas Mermaid nativos y tablas estructuradas.
@@ -44,10 +52,10 @@ El ciclo activo de propuestas de mejora (`mejoras.md`) ha sido formalmente concl
 
 ## Next Steps
 1. Mantenimiento del sistema y atención a nuevos requerimientos funcionales del usuario.
-2. Preservar la integridad del 100% en la suite de 398 pruebas automatizadas.
+2. Mantener la suite en **398/398** y actualizar ambos runners a la vez (`tests/integrity_check.cjs` y `tests/index.html`).
 
 ## Active Decisions & Considerations
 - **100% Vanilla JS + CSS3 + HTML5:** Arquitectura reactiva con Proxy nativo ES6 sin dependencias de compilación.
 - **Cero Diálogos Bloqueantes:** Modales HTML5 interactivos accesibles para todas las operaciones.
-- **Suite de Integridad 100% OK:** 381 pruebas automáticas en `tests/integrity_check.cjs` y `tests/index.html` pasando sin errores.
+- **Suite de Integridad:** 398 pruebas en 50 grupos, 0 fallos (CLI y runner web en paridad). Son comprobaciones estáticas sobre el código, no pruebas de navegador.
 - **Actualización Obligatoria de Documentación:** Mantener sincronizados `memory-bank/` y `doc/log/CHANGELOG.md` en cada hito de desarrollo.

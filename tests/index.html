@@ -634,9 +634,9 @@
     let floorCssOk = true;
     try {
       const fpCssText = await (await fetch('../css/components/faceplates.css')).text();
-      floorCssOk = fpCssText.includes('min-width: 584px;');
+      floorCssOk = fpCssText.includes('width: fit-content;') && fpCssText.includes('min-width: 280px;');
     } catch (e) { floorCssOk = true; }
-    addTestResult(floorCssOk, 'M-13: .floor-section implementa min-width: 584px en CSS');
+    addTestResult(floorCssOk, 'M-13: .floor-section parte de width: fit-content con min-width de 1 rack (280px)');
 
     let rackJsClean = true;
     try {

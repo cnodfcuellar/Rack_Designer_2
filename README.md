@@ -37,11 +37,7 @@ Permite a arquitectos de infraestructura, ingenieros de redes y técnicos de ope
 - **Detección Automática de Colisiones:** El sistema impide desbordamientos de unidades U o solapamientos entre equipos al arrastrar.
 - **Equipos de Piso (*Floor Devices*):** Modelado de SAIs/UPS de gran tonelaje, generadores y tableros eléctricos ubicados fuera de los gabinetes.
 
-![Anatomía del Rack](doc/doc_img/doc_svg/manual/manual_rack_anatomy.svg)
-
 ![Lienzo Físico de Racks](doc/doc_img/doc_svg/layout/layout_main_canvas.svg)
-
-![Disposición de Sala Dual Frente y Dorso](doc/doc_img/doc_svg/layout/layout_sala_dual_export.svg)
 
 ---
 
@@ -51,10 +47,6 @@ Permite a arquitectos de infraestructura, ingenieros de redes y técnicos de ope
 - **Acciones Rápidas de Inversión (Swap `⇄`):** Conmutación instantánea de canaleta (⬆️ Techo ⇄ ⬇️ Piso) para cualquier enlace con un solo toque.
 - **Soporte de Medios:** Cableado de Cobre (UTP/STP Cat6a), Fibra Óptica Monomodo (SM) y Multimodo (MM), y cables DAC de conexión directa.
 - **Conexión Táctil Drag-to-Connect:** Conecta puertos arrastrando el cursor o dedo directamente de extremo a extremo.
-
-![Lienzo Físico Oficial y Canalizaciones](doc/doc_img/doc_svg/layout/layout_main_canvas.svg)
-
-![Flujo Técnico de Conexión y Colocación Drag-to-Connect](doc/doc_img/doc_svg/flows/drag_drop_flow.svg)
 
 ---
 
@@ -69,8 +61,6 @@ Permite a arquitectos de infraestructura, ingenieros de redes y técnicos de ope
 
 ![Topología de Red Canvas 2D](doc/doc_img/doc_svg/layout/layout_topology.svg)
 
-![Arquitectura del Motor de Topología](doc/doc_img/doc_svg/erd/erd_03_topology_engine.svg)
-
 ---
 
 ### 4. 🎨 Motor Tri-Tema Adaptativo (Oscuro, Claro y Sepia)
@@ -78,10 +68,6 @@ Diseñado para adaptarse a cualquier entorno operativo y condición de iluminaci
 - 🌙 **Modo Oscuro Datacenter (`#0b0f19`):** Interfaz inmersiva de alto contraste inspirada en consolas de misión crítica y centros de monitoreo NOC.
 - ☀️ **Modo Claro Operativo (`#f8fafc`):** Máxima nitidez y contraste diurno para trabajo en oficinas y generación de informes imprimibles.
 - ☕ **Modo Sepia Cálido (`#2d241e`):** Paleta tonal suave con baja emisión de luz azul para reducir la fatiga ocular durante guardias y turnos nocturnos prolongados.
-
-![Selector de Temas](doc/doc_img/doc_svg/layout/theme_switcher.svg)
-
-![Cabecera con Selector de Temas y Navegación](doc/doc_img/doc_svg/layout/layout_header.svg)
 
 ---
 
@@ -92,8 +78,6 @@ Diseñado para adaptarse a cualquier entorno operativo y condición de iluminaci
 - **Máquina del Tiempo (Undo/Redo Instantáneo):** Historial simétrico de 15 niveles gestionado con el algoritmo `fastClone` (4 veces más rápido que JSON), ahorrando hasta un 80% de memoria RAM.
 
 ![Flujo Reactivo del Store](doc/doc_img/doc_svg/flows/store_reactivity.svg)
-
-![Arquitectura Global Reactiva Nivel 4](doc/doc_img/doc_svg/erd/erd_04_system_reactive_architecture.svg)
 
 ---
 
@@ -107,8 +91,6 @@ Diseñado para adaptarse a cualquier entorno operativo y condición de iluminaci
 
 ![Seguridad Criptográfica AES-GCM y PBKDF2](doc/doc_img/doc_svg/flows/security_rbac_crypto.svg)
 
-![Matriz de Roles y Permisos RBAC](doc/doc_img/doc_svg/flows/roles_permissions.svg)
-
 ---
 
 ### 7. 📊 Importación y Exportación Masiva de Datos
@@ -117,20 +99,12 @@ Diseñado para adaptarse a cualquier entorno operativo y condición de iluminaci
 - **Informes de Conectividad e Inventario:** Hojas de cálculo Excel (`.xlsx`) y tablas CSV con puertos asignados, longitudes de cable, VLANs y consumo energético en Watts.
 - **Archivo de Proyecto Abierto (`.rack`):** Guardado nativo compatible con la File System Access API del navegador (Guardar directo con Ctrl+S sin diálogos de descarga).
 
-![Sistema de Exportación e Importación](doc/doc_img/doc_svg/flows/export_system.svg)
-
-![Gestor de Archivos y Comunicación de Datos](doc/doc_img/doc_svg/flows/file_manager_api.svg)
-
-![Panel Inferior de Datos y Tablas](doc/doc_img/doc_svg/layout/layout_bottom_panel.svg)
-
 ---
 
 ### 8. 🏢 Plantillas de Datacenter Listas para Usar y Flujo de Trabajo
 El sistema incluye de fábrica demostraciones preconfiguradas para pruebas inmediatas:
 - **Datacenter Corporativo TIA-942:** Arquitectura empresarial completa con gabinete de Core, racks de distribución, servidores blade y almacenamiento SAN.
 - **Campus Universitario UTN:** Topología jerárquica de 3 capas (Núcleo, Distribución y Acceso) con **24 VLANs preconfiguradas** (VLAN 10 Gestión, VLAN 20 Alumnos, VLAN 30 Servidores, VLAN 40 DMZ, etc.).
-
-![Flujo de Trabajo en 4 Pasos](doc/doc_img/doc_svg/manual/manual_action_flow.svg)
 
 ---
 
@@ -143,14 +117,7 @@ Experiencia táctil ergonómica y paridad funcional 100% en pantallas móviles (
 - **Desplazamiento Horizontal Fluido:** Barra inferior con `overflow-x: auto` táctil, scrollbar delgada de 4px y menús desacoplados (`position: fixed`).
 - **Modales 100% Opacos y Responsivos:** Fondo sólido en todos los temas (`var(--bg-card)`), ancho dinámico `width: 96%` y retículas colapsadas a 1 columna.
 
-#### 📐 Plano Técnico de Cotas y Medidas:
-![Cotas y Medidas Modo Móvil](doc/doc_img/doc_svg/layout/layout_mobile_dimensions.svg)
-
-#### 📱 Flujos de Pantalla en 4 Estados Móviles:
 ![Modo Móvil 4 Estados](doc/doc_img/doc_svg/layout/layout_mobile_mode.svg)
-
-#### 🌐 Topología Móvil en Canvas 2D:
-![Topología Móvil y Gestos Táctiles](doc/doc_img/doc_svg/layout/layout_mobile_topology.svg)
 
 > 📘 Consulta la especificación técnica completa con cotas en: [doc/doc_md/medidas/medidas_mobile.md](doc/doc_md/medidas/medidas_mobile.md)
 
@@ -166,14 +133,12 @@ Experiencia táctil ergonómica y paridad funcional 100% en pantallas móviles (
 | **Estilos** | **CSS3 Puro (Variables + Grid)** | Arquitectura BEM modular, diseño fluido y temas dinámicos sin librerías como Tailwind. |
 | **Gráficos** | **Canvas 2D + W3C SVG 1.1** | Motor gráfico híbrido: SVG para precisión geométrica y Canvas para 60 FPS en grandes topologías. |
 | **Criptografía** | **Web Crypto API (SubtleCrypto)** | Cifrado simétrico AES-GCM 256 bits y PBKDF2 nativo en hardware del navegador. |
-| **Offline / PWA** | **Service Worker API** | Funcionamiento 100% offline y almacén en caché `rack-designer-next-cache-v50`. |
+| **Offline / PWA** | **Service Worker API** | Funcionamiento 100% offline y almacén en caché `rack-designer-next-cache-v54`. |
 | **Hojas de Cálculo** | **SheetJS (xlsx.full.min.js)** | Generación y parseo local de archivos Excel `.xlsx` y `.csv`. |
 | **Entorno IDE** | **Google Antigravity IDE** | Diseñado, optimizado y mantenido con estándares de ingeniería de Google Antigravity. |
-| **Aseguramiento** | **Suite de 396 Pruebas** | Verificación automatizada de consistencia de estado, criptografía y renderizado al 100% de éxito (25 grupos). |
+| **Aseguramiento** | **Suite de 398 Pruebas** | Verificación automatizada de consistencia de estado, criptografía y renderizado al 100% de éxito (50 grupos, 33 scripts). |
 
 ![Arquitectura Integral en 5 Capas](doc/doc_img/doc_svg/architecture/architecture_current.svg)
-
-![Grafo de Dependencias entre los 44 Módulos JS](doc/doc_img/doc_svg/architecture/module_dependencies.svg)
 
 ---
 
@@ -194,6 +159,12 @@ npx serve .
 python -m http.server 8000
 ```
 3. Abre tu navegador en `http://localhost:8000` (o el puerto indicado) ¡y listo!
+
+### Verificación de Integridad (Tests)
+```bash
+pnpm test
+```
+También puedes abrir `tests/index.html` en el navegador para ejecutar el runner web equivalente.
 
 ---
 

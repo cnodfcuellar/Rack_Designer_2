@@ -366,7 +366,7 @@ window.renderInspector = function(entityType, entityId) {
               <div class="port-detail-box">
                 <div style="display:flex; justify-content:space-between; align-items:center;">
                   <strong style="color:var(--text-primary); font-size:12px;">${escapeHTML(p.name)}</strong>
-                  <span style="font-size:10px; color:#10b981; font-weight:600;">Puerto Libre</span>
+                  <span style="font-size:10px; color:var(--green); font-weight:600;">Puerto Libre</span>
                 </div>
                 <div style="margin-top:6px;">
                   <button type="button" class="btn-inspector btn-inspector-primary" style="width:100%; padding:4px 8px; font-size:11px;" onclick="if(typeof openCableModal === 'function') openCableModal('${escapeHTML(dev.id)}', '${escapeHTML(p.name)}')">
@@ -414,7 +414,7 @@ window.renderInspector = function(entityType, entityId) {
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <span style="color:var(--text-muted); font-size:12px;">Color:</span>
-            <span style="display:inline-block; width:16px; height:16px; border-radius:4px; background:${rack.color || '#0ea5e9'};"></span>
+            <span style="display:inline-block; width:16px; height:16px; border-radius:4px; background:${rack.color || 'var(--accent)'};"></span>
           </div>
         </div>
         

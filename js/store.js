@@ -378,7 +378,7 @@ class Store {
     const newItem = Object.assign({}, item, { isCustom: true });
     this._raw.customCatalog.push(newItem);
     this._save();
-    this._emit('change', { source: 'addCustomCatalogItem' });
+    this._emit('change', { source: 'addCustomCatalogItem', item: newItem });
     return newItem;
   }
 
@@ -961,23 +961,6 @@ class Store {
     if (roomIds.length)  { for (const id of roomIds)  { delete t.roomPositions[id]; delete t.roomSizes[id]; } }
     if (rackIds.length)  { for (const id of rackIds)  { delete t.rackPositions[id]; delete t.rackSizes[id]; } }
     if (deviceIds.length) { for (const id of deviceIds) { delete t.nodePositions[id]; } }
-  }
-
-  addCustomCatalogItem(item) {
-    this.snapshot();
-    if (!this._raw.customCatalog) this._raw.customCatalog = [];
-    this._raw.customCatalog.push(item);
-    this._save();
-    this._emit('change', { source: 'addCustomCatalogItem', item });
-    return item;
-  }
-
-  deleteCustomCatalogItem(id) {
-    this.snapshot();
-    if (!this._raw.customCatalog) this._raw.customCatalog = [];
-    this._raw.customCatalog = this._raw.customCatalog.filter(c => c.id !== id);
-    this._save();
-    this._emit('change', { source: 'deleteCustomCatalogItem', id });
   }
 
   saveTopologyState(data) {

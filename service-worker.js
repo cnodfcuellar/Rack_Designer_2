@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rack-designer-next-cache-v52';
+const CACHE_NAME = 'rack-designer-next-cache-v54';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -19,6 +19,7 @@ const ASSETS_TO_CACHE = [
   './js/mobile-drag-drop.min.js',
   './js/mobile-drag-drop-scroll.min.js',
   './js/auth/roles.js',
+  './js/auth/crypto.js',
   './js/store.js',
   './js/ui/catalog.js',
   './js/ui/rack.js',
@@ -33,15 +34,17 @@ const ASSETS_TO_CACHE = [
   './js/ui/modals/CableModal.js',
   './js/ui/modals/ExportModal.js',
   './js/ui/modals/PlacementModal.js',
-  './js/ui/modals/PortSelectionModal.js',
+  './js/ui/modals/Globals.js',
+  './js/ui/modals/ImportModal.js',
+  './js/ui/topology/TopologySkins.js',
   './js/ui/topology/TopologyState.js',
   './js/ui/topology/TopologyRenderer.js',
   './js/ui/topology/TopologyLayout.js',
   './js/ui/topology/TopologyEvents.js',
-  './js/ui/topology/TopologyManager.js',
+  './js/ui/topology/TopologyOrchestrator.js',
   './js/ui/modals.js',
   './js/main.js',
-  './manifest.json',
+  './json/manifest.json',
   './assets/icons/icon.svg',
   './assets/icons/icon-192x192.png',
   './assets/icons/icon-512x512.png',
@@ -107,7 +110,10 @@ self.addEventListener('fetch', (event) => {
   }
 
   event.respondWith(
-    caches.match(req).then((response) => {
+    // ignoreSearch: index.html pide `style.css?v=NN` y `main.js?v=NN`, pero el
+    // precache guarda las rutas sin query. Sin esto, esas dos respuestas nunca
+    // aciertan en caché y la app se queda sin CSS/JS cuando está offline.
+    caches.match(req, { ignoreSearch: true }).then((response) => {
       return response || fetch(req).then((fetchResponse) => {
         return caches.open(CACHE_NAME).then((cache) => {
           if (req.url.startsWith('http')) {

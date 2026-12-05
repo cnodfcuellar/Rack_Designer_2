@@ -358,10 +358,10 @@ async function runTests() {
   const layoutCssContent = fs.readFileSync(path.join(rootPath, 'css', 'layout.css'), 'utf8');
   assert(layoutCssContent.includes('background-size: 24px 24px;'), 'M-15: #view-physical implementa grilla técnica milimétrica con paso de 24px (1U)');
 
-  // 6.5 M-13: Alineación de sección de piso min-width: 584px
+  // 6.5 M-13: Sección de piso con ancho dinámico (base CSS = 1 rack de 280px)
   const faceplatesCssContent = fs.readFileSync(path.join(rootPath, 'css', 'components', 'faceplates.css'), 'utf8');
   const rackJsContent = fs.readFileSync(path.join(rootPath, 'js', 'ui', 'rack.js'), 'utf8');
-  assert(faceplatesCssContent.includes('min-width: 584px;'), 'M-13: .floor-section implementa min-width: 584px en CSS');
+  assert(faceplatesCssContent.includes('width: fit-content;') && faceplatesCssContent.includes('min-width: 280px;'), 'M-13: .floor-section parte de width: fit-content con min-width de 1 rack (280px)');
   assert(!rackJsContent.includes("'340px'"), 'M-13: js/ui/rack.js ya no fuerza ancho inline de 340px');
 
   // 6.6 M-16: Select de alturas estándar en modal de rack

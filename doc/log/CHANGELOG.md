@@ -1,3 +1,92 @@
+## [2026-11-30] Calidad — Suite de integridad en verde (398/398) y store sin duplicados
+
+### ✅ `M-13` corregida en los dos runners
+
+- **`tests/integrity_check.cjs`** y **`tests/index.html`:** la aserción exigía `min-width: 584px` en `css/components/faceplates.css`, valor que dejó de existir el 2026-10-13 cuando `.floor-section` pasó a `width: fit-content` + `min-width: 280px` con `syncFloorSectionWidth()`. Ahora valida el contrato real: `width: fit-content` **y** `min-width: 280px` (1 rack), en lugar de un número fijo que volvería a caducar.
+- **Resultado:** `398 pasadas, 0 falladas` en el CLI, con paridad mantenida en el runner web.
+
+### 🧹 `js/store.js` — métodos duplicados eliminados
+
+- `addCustomCatalogItem` y `deleteCustomCatalogItem` estaban definidos **dos veces** (≈L375 y ≈L966). En una clase JS gana la última definición, así que la primera era código muerto y, además, la versión activa **no marcaba `isCustom: true`**.
+- Se conservan las definiciones de la sección del catálogo (las que sí marcan el flag), se eliminan las duplicadas y la que sobrevive emite `item` en el evento `change` para no perder información.
+- **Auditoría:** `js/store.js` tiene ahora **62 métodos y 0 duplicados**. El flag `isCustom` vuelve a aplicarse de forma consistente con `DeviceModal.js`.
+
+### 🔁 Service Worker v53 → v54
+
+- `js/store.js` está precacheado, así que se sube la versión de caché para que los clientes con la v53 reciban el nuevo store.
+
+### 📝 Documentación
+
+- `.agents/AGENTS.md`: estado de la suite actualizado a **398/398**, sección «Deuda técnica conocida» reescrita (las tres deudas cerradas; solo queda como opcional el precache de los ~96 assets).
+- `memory-bank/activeContext.md`: próximos pasos actualizados.
+
+## [2026-11-30] PWA & Design Tokens — Service Worker reparado y acento unificado
+
+### 🔧 `service-worker.js` — el precache vuelve a instalarse (v52 → v53)
+
+- **Rutas inexistentes eliminadas:** `js/ui/modals/PortSelectionModal.js` y `js/ui/topology/TopologyManager.js` (el motor real son 6 archivos: `Skins`, `State`, `Events`, `Layout`, `Renderer`, `Orchestrator`). Con ellas, `cache.addAll()` rechazaba la promesa completa, el evento `install` abortaba y **la app se quedaba sin caché offline**.
+- **Manifiesto corregido:** `./manifest.json` → `./json/manifest.json` (ubicación real y la que declara `index.html`).
+- **Módulos que faltaban en el precache:** `js/auth/crypto.js`, `js/ui/modals/Globals.js`, `js/ui/modals/ImportModal.js`, `js/ui/topology/TopologySkins.js`, `js/ui/topology/TopologyOrchestrator.js`. Eran dependencias de arranque: sin ellas, la primera carga offline fallaba en cifrado, importación y topología.
+- **`caches.match(req, { ignoreSearch: true })`:** `index.html` solicita `css/style.css?v=57` y `js/main.js?v=56`, pero el precache guarda las rutas sin query; sin `ignoreSearch` esas dos respuestas nunca acertaban y el modo offline se rompía.
+- **Cache name:** `rack-designer-next-cache-v53`.
+- **Verificación:** las 66 entradas del precache existen en disco (`Test-Path`), todos los `<script src>` de `index.html` quedan cubiertos y `node --check service-worker.js` pasa.
+
+### 🎨 Token de acento unificado en `#38bdf8`
+
+- **`css/variables.css`:** `--accent: #38bdf8` y `--accent-glow: #38bdf826`. Antes el CSS usaba `#0ea5e9` mientras `DESIGN.md` y ~40 planos SVG usaban `#38bdf8`; ahora la implementación coincide con la especificación y con la iconografía.
+- **`css/style.css`:** `@import` subidos a `?v=52` (incluido `variables.css`, que no llevaba ninguno).
+- **`index.html`:** `css/style.css?v=57`.
+
+**Efecto visual:** los acentos de la UI (badges, bordes activos, `--shadow-glow`) son ahora un cian algo más luminoso, coherente con las plantillas SVG. Si se prefiere el tono anterior, basta revertir esas dos variables a `#0ea5e9` / `#0ea5e933`.
+
+### ✅ Verificación
+
+- `node --check` en los 7 JS tocados previamente + `service-worker.js`: correcto.
+- `node tests/integrity_check.cjs`: **397/398**, sin cambios respecto al estado previo. El único fallo sigue siendo la aserción obsoleta `M-13`.
+
+## [2026-11-30] UI & Design System — Erradicación de colores hardcodeados y corrección de DESIGN.md
+
+### 🎨 Cumplimiento de la regla «cero colores hardcodeados»
+
+- **`js/ui/catalog.js`:** badge `PROYECTO` → `var(--accent-glow)`, `var(--accent)` y borde con `color-mix`.
+- **`js/ui/faceplates.js`:** LEDs PSU, etiquetas `PSU-n`, jacks traseros, gradiente del faceplate trasero, badge `TRASERA`, nombre de equipo, textura de puntos y contador de cables → `var(--green)`, `var(--text-muted)`, `var(--bg-main)`, `var(--accent)`, `var(--hardware-rail)`, `var(--hardware-base)`, `var(--border-light)`, `var(--text-primary)`.
+- **`js/ui/inspector.js`:** «Puerto Libre» → `var(--green)`; color por defecto de la muestra de rack → `var(--accent)`.
+- **`js/ui/rack.js`:** el punto de color del rack deja de concatenar el sufijo `88` al hex; ahora usa `color-mix(in srgb, <color> 53%, transparent)`. La vista trasera usa `var(--accent)`.
+- **`js/ui/tables.js`:** badges `Frontal`/`Trasero` → `var(--green-glow)` / `var(--accent-glow)` y `color-mix` para los bordes (2 sedes: origen y destino).
+- **`js/ui/modals/ExportModal.js`:** botón de exportación de sala → gradiente `var(--green)` + `black`; botón de exportar planta → `var(--amber)`.
+- **`js/ui/modals/ImportModal.js`:** badges `Válido` / `Error` → `var(--green-glow)`/`var(--green)` y `var(--red-glow)`/`var(--red)`.
+
+**Resultado:** 0 colores hexadecimales en atributos `style` de `js/ui/**`. Se conservan los `rgba(0,0,0,·)` / `rgba(255,255,255,·)` neutros de las cajas de hardware, que funcionan igual en los tres temas.
+
+### 📐 `.agents/DESIGN.md`
+
+- **Iconografía corregida:** la regla exigía FontAwesome, que el proyecto **no usa**. Ahora prescribe el set SVG propio (`js/icons.js`, `SVG_ICONS`) con `stroke="currentColor"`, y prohíbe explícitamente librerías externas de iconos por coste de red y por romper la PWA offline.
+- **Nueva excepción documentada:** los colores que *son dato* (`rack.color`, color de categoría del catálogo) no son roles del tema y pueden ser hex; la prohibición aplica a fondo, borde, texto, acento y estado.
+
+### ✅ Verificación
+
+- `node --check` en los 7 archivos modificados: correcto.
+- `node tests/integrity_check.cjs`: **397/398**, idéntico al estado previo. El único fallo sigue siendo la aserción obsoleta `M-13`, ajena a este cambio.
+
+### ⚠️ Hallazgo no corregido
+
+- **`service-worker.js` no puede instalarse:** `ASSETS_TO_CACHE` referencia tres rutas inexistentes (`js/ui/modals/PortSelectionModal.js`, `js/ui/topology/TopologyManager.js`, `manifest.json` — el real es `json/manifest.json`). Como `cache.addAll()` rechaza la promesa completa si un solo recurso falla, el `install` aborta y **la PWA se queda sin caché offline**. No se ha tocado en esta sesión; requiere decidir si se corrigen las rutas o se eliminan del listado.
+
+## [2026-11-30] Gobernanza — Revisión y actualización integral de `.agents/AGENTS.md`
+
+### 🤖 `/init` — Regeneración del manual de agentes contra el código real
+
+- **`.agents/AGENTS.md`:** reescrito y verificado línea a línea contra el repositorio (33 `<script src>`, 8 archivos en `js/ui/modals/`, 6 módulos de topología, caché v52, `main.js?v=56`).
+- **Correcciones de datos obsoletos:**
+  - Recuento de grupos de prueba: **50**, no 25.
+  - Estado real de la suite: **397/398**, no 398/398 (ver «Deuda conocida»).
+  - Número de archivos en `js/ui/modals/`: **8** (7 modales + `Globals.js`), no 7.
+  - Corrección del encadenado CSS documentado: las hojas viven en `css/components/` (no en `css/`), `mobile-drag-drop.css` se enlaza aparte en `index.html`, y cada `@import` lleva `?v=51`.
+  - Eliminada la duplicación de `addCustomCatalogItem` / `deleteCustomCatalogItem` en la enumeración de métodos del store y documentada como deuda técnica real (ver abajo).
+- **Secciones nuevas:** persistencia (`RACK_DESIGNER_NEXT_STATE`, `_BACKUP`, `theme`, `RACK_ADMIN_PIN`), historial de undo (15 pasos), caché de Service Worker y *cache busting* manual de `main.js`, modelo de seguridad cliente (AES-GCM/PBKDF2) con su advertencia de alcance, y descripción honesta de qué son las pruebas de integridad (aserciones estáticas sobre el código, no pruebas de navegador).
+- **Eliminado:** el bloque «Gemini's Memory Bank for Google Antigravity» (duplicaba `memory-bank/` y describía un IDE concreto); se sustituye por una sección `Documentation Duty` que remite a `memory-bank/` y a este CHANGELOG.
+- **Deuda conocida documentada:** `tests/integrity_check.cjs` → `M-13: .floor-section implementa min-width: 584px en CSS` falla porque la prueba no se actualizó tras el cambio de CSS del 2026-10-13 (`min-width: 280px` + `syncFloorSectionWidth()`). Se documenta como aserción obsoleta pendiente de corregir; **no** se ha modificado la prueba ni el CSS en esta sesión.
+
 ## [2026-11-25] Gobernanza — Regla de ámbito de trabajo para asistentes de IA
 
 ### 🔒 Ámbito limitado al repositorio

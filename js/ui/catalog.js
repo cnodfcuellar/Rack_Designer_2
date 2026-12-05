@@ -289,7 +289,7 @@ function renderCatalog() {
       <div class="cat-info">
         <div class="cat-name" title="${escapeHTML(item.name)}">
           ${escapeHTML(item.name)}
-          ${isCustom ? '<span style="font-size:9px; background:rgba(56,189,248,0.2); color:#38bdf8; border:1px solid rgba(56,189,248,0.4); padding:0px 4px; border-radius:3px; margin-left:4px; font-weight:600;">PROYECTO</span>' : ''}
+          ${isCustom ? '<span style="font-size:9px; background:var(--accent-glow); color:var(--accent); border:1px solid color-mix(in srgb, var(--accent) 40%, transparent); padding:0px 4px; border-radius:3px; margin-left:4px; font-weight:600;">PROYECTO</span>' : ''}
         </div>
         <div class="cat-meta">${escapeHTML(item.type).toUpperCase()} │ ${escapeHTML(String(item.power))}W</div>
       </div>

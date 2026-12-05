@@ -23,7 +23,7 @@ function openPNGModal() {
   if (hasItems) {
     html += `
       <div style="margin-bottom:14px; display:flex; flex-direction:column; gap:8px;">
-        <button class="btn-primary" id="btn-export-entire-room-dual" style="width:100%; justify-content:center; padding:10px 14px; font-weight:600; font-size:12px; background:linear-gradient(135deg, #10b981 0%, #059669 100%); color:#ffffff; border:none; box-shadow:0 4px 12px rgba(16,185,129,0.28); border-radius:var(--radius); cursor:pointer; display:flex; align-items:center;">
+        <button class="btn-primary" id="btn-export-entire-room-dual" style="width:100%; justify-content:center; padding:10px 14px; font-weight:600; font-size:12px; background:linear-gradient(135deg, var(--green) 0%, color-mix(in srgb, var(--green) 78%, black) 100%); color:var(--text-primary); border:none; box-shadow:0 4px 12px color-mix(in srgb, var(--green) 28%, transparent); border-radius:var(--radius); cursor:pointer; display:flex; align-items:center;">
           <i class="svg-icon icon-grid" style="width:15px; height:15px; margin-right:8px;"></i>Exportar Sala Completa — Vista Dual (F+T)
         </button>
         <button class="btn-secondary" id="btn-export-entire-room" style="width:100%; justify-content:center; padding:8px 12px; font-weight:600; font-size:11px; border-color:var(--border); color:var(--text-primary); border-radius:var(--radius); cursor:pointer; display:flex; align-items:center;">
@@ -74,7 +74,7 @@ function openPNGModal() {
   if (floorDevicesList.length > 0) {
     html += `
       <div style="margin-top: 14px; margin-bottom: 8px; font-size: 10px; font-weight:600; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 10px; text-transform:uppercase; letter-spacing:0.5px; font-family:var(--font-mono);">Equipos de Piso / Periféricos</div>
-      <button class="btn-secondary" id="btn-export-floor" style="width:100%; margin-bottom:8px; justify-content:flex-start; border-color: #f59e0b; color: #f59e0b;">
+      <button class="btn-secondary" id="btn-export-floor" style="width:100%; margin-bottom:8px; justify-content:flex-start; border-color: var(--amber); color: var(--amber);">
         <i class="svg-icon icon-image" style="width:14px; height:14px; margin-right:6px;"></i>Exportar Equipos de Piso (${floorDevicesList.length})
       </button>
     `;
