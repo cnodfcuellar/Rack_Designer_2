@@ -172,7 +172,7 @@ function renderPhysical() {
 
   container.innerHTML = `<div id="view-physical-content" style="transform-origin: 0 0; display:flex; flex-wrap:wrap; gap:48px; align-content:flex-start; width: 100%; position:relative;">
     <svg id="physical-cables-svg" style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:100; overflow:visible; display:block;"></svg>
-    <div id="racks-area" style="position:relative; display:flex; flex-wrap:wrap; gap:48px; width:100%">
+    <div id="racks-area" style="position:relative; display:flex; flex-wrap:wrap; gap:48px; width:100%; justify-content:center">
       ${racksHTML}${addRackHTML}
     </div>
   </div>`;

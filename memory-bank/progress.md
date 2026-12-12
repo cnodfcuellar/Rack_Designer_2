@@ -21,14 +21,14 @@
 - **Cableado Frontal vs. Trasero (M-33):** Soporte integral en modelo de datos (`sourceSide`, `targetSide`: `'front' | 'rear'`), aislamiento de colisiones de puertos por cara física en equipos duales (`mountSide: 'both'`), transposición simétrica en inversión de enlaces (`swapConnectionDirection`), enriquecimiento visual en tabla de conexiones con insignias esmeralda/azul, selectores dedicados en modal `#modal-cable` e indexación física en trazado de cables según cara activa.
 - **Creación Gráfica e Interactiva de Conexiones (Drag-to-Connect) (M-34):** Modo interactivo activable mediante botón de toolbar `#btn-cable-mode`, cursor crosshair, trazado elástico de Bézier SVG en tiempo real (`#rubberband-interactive-cable`), botones rápidos `.dev-btn.connect` en carátulas de equipos en rack y periféricos de piso, y preselección inteligente de dispositivos en `CableModal.js`.
 - **Responsive Laptop & Modo Móvil Integral (M-25A / M-25B):** Implementación completa de Off-Canvas Drawers para Catálogo e Inspector con overlay interactivo (`#mobile-overlay`), panel inferior como Bottom Sheet compacto (38px inicial, 72vh expandido), filtro de tabla con popover flotante en lupa (`#btn-toggle-table-search`), scroll horizontal fluido en la cabecera del panel inferior (`.bottom-header`), y modales 100% opacos (`var(--bg-card)`) con colapso de formularios a 1 columna.
-- **Testing Automatizado Exhaustivo:** Suite de integridad `tests/integrity_check.cjs` y runner web `tests/index.html` con **398 pruebas automáticas en 25 grupos pasando al 100% de éxito (0 fallas)**.
+- **Testing Automatizado Exhaustivo:** Suite de integridad `tests/integrity_check.cjs` y runner web `tests/index.html` con **391 pruebas web + 399 CLI pasando al 100% de éxito (25 grupos, 0 fallas)**. Paridad de messages: 0 únicas en ambos sentidos. Web antes mostraba 390/397 por 7 guards condicionales ahora removidos.
 
 ## Current Issues & Technical Debt
 - Ninguna falla crítica activa.
 
 ## What's Left to Build / Estado de Tareas
 - **Roadmap de Mejoras:** El ciclo activo de propuestas de mejora (`mejoras.md`) ha sido cerrado y formalmente archivado en [`doc/doc_md/historico/mejoras_archivadas.md`](../doc/doc_md/historico/mejoras_archivadas.md).
-- **Estado Actual:** La aplicación se encuentra en un estado maduro y estable con 398 pruebas automatizadas al 100% de éxito, todas las fases operativas completadas e interfaces adaptativas en escritorio y móvil completamente implementadas. Nuevos desarrollos se abordarán bajo demanda del usuario.
+- **Estado Actual:** La aplicación se encuentra en un estado maduro y estable con 391 pruebas web + 399 CLI al 100% de éxito, todas las fases operativas completadas e interfaces adaptativas en escritorio y móvil completamente implementadas. Nuevos desarrollos se abordarán bajo demanda del usuario. (Antes: web mostraba 390/397 por 7 guards; ahora 391/391 ejecutados tras removérselos.)
 
 ---
 
@@ -47,7 +47,7 @@
 - **Oct 2026 (Sprint 9):** Soporte para Tema Sepia y Selector Global en Cabecera (`M-18`), icono SVG café y paleta pergamino. 254 pruebas al 100%.
 - **Oct 2026 (Sprint 10):** Implementación de M-41: Botón Swap `#btn-cable-swap` y selector de canaleta Superior (Techo) e Inferior (Piso). 265 pruebas en 18 grupos al 100%.
 - **Oct 2026 (Sprint 12):** Implementación de M-04: Redibujado selectivo y despacho optimizado (`renderSingleRack`, coalescencia rAF a 60 FPS, estado sucio y monitor `RenderPerformance`). 355 pruebas en 22 grupos al 100%.
-- **Oct 2026 (Sprint 13):** Plantilla Demo Campus Universitario UTN (10 edificios, 13 racks, 24 VLANs), modal `#modal-demo-selection`, compatibilidad total con runner en protocolo `file:///` y corrección de límites perimetrales de topología (`rx`/`ry`). 360 pruebas en 22 grupos al 100%.
+- **Oct 2026 (Sprint 13):** Plantilla Demo Campus Universitario UTN (10 edificios, 13 racks, 24 VLANs), modal `#modal-demo-selection`, compatibilidad total con runner en protocolo `file:///` y corrección de límites perimetrales de topología (`rx`/`ry`). Web: **391/391** pruebas ejecutadas (antes 390/397 por 7 guards), CLI **399/399** (398 + Grupo 26 paridad), 25 grupos al 100%.
 - **Oct 2026 (Sprint 14):** Creación de la biblioteca de 19 skins vectoriales isométricas en `assets/img/` (30°, 3 planos de iluminación, sombras de piso) y generación de los 4 diagramas SVG arquitectónicos completos en `doc/doc_img/doc_svg/architecture/` (Codemap exhaustivo, Diagrama UML, Grafo de Relaciones y Dependencias).
 - **Oct 2026 (Sprint 15):** Implementación de M-33: Cableado Frontal vs. Trasero (`sourceSide`, `targetSide`, aislamiento de colisiones de puertos por cara en equipos duales, transposición de caras en swap, selectores en modal `#modal-cable` y trazado SVG reactivo). Suite ampliada a 370 pruebas en 23 grupos al 100% de éxito.
 - **Oct 2026 (Sprint 16):** Implementación de M-34: Creación Gráfica e Interactiva de Conexiones (Drag-to-Connect en vista física, rubber-band SVG en tiempo real y preselección inteligente en modal). Culminación al 100% de la Fase 2 (Core de Datos y Puertos) y suite ampliada a 381 pruebas en 24 grupos al 100% de éxito.

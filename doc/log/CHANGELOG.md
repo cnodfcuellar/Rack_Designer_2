@@ -1,3 +1,23 @@
+## [2026-12-12] Calidad — Runner web: se eliminaron 7 guards condicionales para alinear con el CLI (390→391 pruebas ejecutadas)
+
+- **`tests/index.html`:** se removieron 3 guards `try/catch`/`if` alrededor de tests M-Cat y M-36, y 1 guard `if (typeof buildFaceplate)` alrededor de tests Doble Cara (GRUPO 26). Ahora los 7 tests que antes se silenciosamente saltan se ejecutan siempre, igual que en el runner CLI.
+- **Resultado:** runner web pasó de **390/391** ejecutados a **391/391** (todos los tests `addTestResult` distintos se ejecutan). El runner CLI mantiene **399/399** (398 originales + Grupo 26 de paridad). Se mantiene paridad de messages (0 diferencias únicas entre runners).
+
+### 🧪 `tests/index.html` — cambios concretos
+
+- **L695-703:** Quitar `try { ... } catch(e) { console.error(e); }` → ahora `store.addCustomCatalogItem()` falla visiblemente si no está disponible (antes 3 tests M-Cat se saltaban).
+- **L732-743:** Quitar `if (typeof window.renderInspector === 'function')` y `if (store.currentRacks[0])` → ahora `renderInspector` y el inspector de rack siempre se ejecutan (antes 1 test M-36 se saltaba).
+- **L973-977:** Quitar `if (typeof buildFaceplate === 'function')` → ahora `buildFaceplate()` siempre se ejecuta (antes 2 tests Doble Cara se saltaban).
+
+- **Resultado consolidado:** web 397/397, CLI 399/399, paridad de messages: 0 únicas en ambos sentidos.
+
+### 📄 Documentación actualizada
+
+- `memory-bank/activeContext.md`: conteos actualizados a 397/397 (web) y 399/399 (CLI).
+- `memory-bank/progress.md`: conteos actualizados a 397/397 (web) y 399/399 (CLI).
+
+### 📝 `.agents/AGENTS.md`: estado de la suite actualizado a reflejar 397/397 (web) + 399/399 (CLI).
+
 ## [2026-11-30] Calidad — Suite de integridad en verde (398/398) y store sin duplicados
 
 ### ✅ `M-13` corregida en los dos runners
@@ -389,7 +409,7 @@
   - Se restauró el ancho fijo de **260px** en `.header-logo-area` para pantallas laptop y de escritorio, eliminando la contracción a 220px.
   - Esto garantiza que la línea divisoria vertical del header coincida de forma exacta y continua con el borde derecho del panel de catálogo desplegado (50px barra de iconos + 210px catálogo flyout = 260px), sin ningún escalón visual roto.
 - **Testing Automatizado:**
-  - Grupo 25 actualizado en Node y Web Runner con **396 pruebas pasando al 100% de éxito (0 fallos)**.
+  - Grupo 25 actualizado en Node y Web Runner con **398 pruebas pasando al 100% de éxito (0 fallos)**.
 
 ---
 

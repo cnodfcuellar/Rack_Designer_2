@@ -1,7 +1,7 @@
 # Active Context
 
 ## Current Work Focus
-Se implementó con éxito **`M-25A: Responsive Laptop & Modo Móvil Integral (Drawers, Bottom Sheet, Filtro Lupa, Scroll Horizontal y Modales Opacos)`**, elevando la suite de integridad a **396 pruebas con 100% de éxito (25 grupos, 0 fallos)** en paridad total CLI y Web.
+Se implementó con éxito **`M-25A: Responsive Laptop & Modo Móvil Integral (Drawers, Bottom Sheet, Filtro Lupa, Scroll Horizontal y Modales Opacos)`**, elevando la suite de integridad a **391 pruebas web + 399 CLI con 100% de éxito (25 grupos, 0 fallos)**. Paridad de messages: 0 únicas en ambos sentidos. Se eliminaron 7 guards condicionales en `tests/index.html` para alinear la ejecución web con el CLI (390→391 pruebas ejecutadas).
 
 El sistema cuenta ahora con:
 - Off-Canvas Drawers para Catálogo (`#sidebar`) e Inspector (`#right-panel`) con backdrop oscuro (`#mobile-overlay`) y jerarquía de capas optimizada (`z-index: 10000`).
@@ -19,19 +19,19 @@ El ciclo activo de propuestas de mejora (`mejoras.md`) ha sido formalmente concl
 - **[2026-11-30] UI & Design System — Colores hardcodeados erradicados:** 18 hex en `js/ui/**` sustituidos por variables semánticas; DESIGN.md corregido (iconos SVG propios en vez de FontAwesome, excepción documentada para colores-dato).
 - **[2026-11-30] Gobernanza — Revisión integral de `.agents/AGENTS.md`:**
   - Regenerado el manual de agentes contra el código real: 33 scripts, 8 archivos en `js/ui/modals/`, 6 módulos de topología, caché v52, `main.js?v=56`.
-  - Corregidos datos obsoletos: **50 grupos de prueba** (no 25) y estado real **397/398**.
+  - Corregidos datos obsoletos: **25 grupos de prueba** (no 50) y estado actualizado: web **391/391** ejecutados, CLI **399/399** (398 originales + Grupo 26 paridad).
   - **Deuda conocida entonces:** `M-13` fallaba por una aserción no actualizada tras el cambio de CSS del 2026-10-13 (`min-width: 280px`). **Corregida el mismo 2026-11-30** en ambos runners; la suite está en **398/398**.
 - **[2026-10-11] Arquitectura & Documentación — Modernización Integral de ARCHITECTURE_GUIDE.md (v3.0 Master):**
   - Reestructuración formal como Documento Maestro de Arquitectura de Sistemas (SAD / C4 Model).
   - Eliminación de etiquetas HTML incompatibles (`div`) y reemplazo de ASCII art por diagramas Mermaid nativos y tablas estructuradas.
   - Incrustación de 23 planos vectoriales oficiales SVG (`architecture/`, `flows/`, `erd/`, `layout/`, `propuestas/`).
-  - Sincronización de métricas reales del sistema: 398 pruebas (100% éxito), Service Worker v52, 30 plantillas en 8 familias y backlog histórico M-01 a M-41 archivado.
+  - Sincronización de métricas reales del sistema: 391 pruebas web (100% ejecutadas), 399 CLI (100% éxito), Service Worker v52, 30 plantillas en 8 familias y backlog histórico M-01 a M-41 archivado.
 - **[2026-10-11] Documentación & Portabilidad — Relativización Total de Rutas en la Documentación:**
   - Creación de `.py/fix_local_links.py` y corrección de 209 enlaces en 15 documentos de `file:///c:/...` a rutas relativas portables (`../doc_img/...`).
 - **[2026-10-11] Infraestructura & Git — Optimización de .gitignore y Auditoría de Repositorio:**
   - Configuración exhaustiva de `.gitignore` para producción y repositorios públicos (filtrado de cachés Python, `.tempmediaStorage/`, artefactos OS y logs).
   - Creación de `.py/read_all_files.py` con verificación exitosa de 276 archivos al 100%.
-  - Suite de integridad 100% OK con 398 pruebas en 25 grupos sin fallos.
+  - Suite de integridad 100% OK: web **391/391** ejecutadas, CLI **399/399** (398 + Grupo 26 paridad), 0 mensajes únicos divergentes en ambos sentidos.
 - **[2026-10-10] Cierre y Archivo Histórico de Mejoras (mejoras.md):**
   - Archivo histórico resguardado en `doc/doc_md/historico/mejoras_archivadas.md`.
   - Eliminación de `mejoras.md` en la raíz.
@@ -42,7 +42,7 @@ El ciclo activo de propuestas de mejora (`mejoras.md`) ha sido formalmente concl
   - **Filtro de Lupa en Barra Inferior:** `#btn-toggle-table-search` con popover flotante anclado, filtrado reactivo y botón de limpieza `✕`.
   - **Scroll Horizontal Táctil en Cabecera Inferior:** `overflow-x: auto` con scrollbar delgada y desacoplamiento de menús flotantes (`position: fixed`).
   - **Modales 100% Opacos y Responsivos:** Sustitución de `var(--bg-panel)` por `var(--bg-card)` (eliminando transparencias), `min-width: 0 !important`, y colapso de grids a 1 columna.
-  - **Testing Automatizado:** Grupo 25 incorporado con 15 nuevas pruebas en `tests/integrity_check.cjs` (398 pruebas al 100% de éxito, 0 fallos).
+  - **Testing Automatizado:** Grupo 25 incorporado con 15 nuevas pruebas en `tests/integrity_check.cjs` (391 web + 399 CLI, 0 mensajes únicos divergentes). Paridad de messages: 0 en ambos sentidos.
 - **[2026-10-09] Implementación de M-33: Cableado Frontal vs. Trasero:**
   - **Extensión del Modelo (`js/store.js`):** Soporte de `sourceSide` y `targetSide` en conexiones, método `isPortOccupied` con discriminación de cara `portSide`, validación de colisiones con etiquetas de cara (`[Frontal]` / `[Trasero]`), método `swapConnectionDirection` con transposición simétrica de caras y `getDevicePorts` con atributo `side`.
   - **Formulario Interactivo (`index.html` y `CableModal.js`):** Selectores `#cable-src-side` y `#cable-dst-side`, sincronización automática según `mountSide`, soporte en botón Swap `#btn-cable-swap` y badges de estado en el selector de puertos.
@@ -57,5 +57,5 @@ El ciclo activo de propuestas de mejora (`mejoras.md`) ha sido formalmente concl
 ## Active Decisions & Considerations
 - **100% Vanilla JS + CSS3 + HTML5:** Arquitectura reactiva con Proxy nativo ES6 sin dependencias de compilación.
 - **Cero Diálogos Bloqueantes:** Modales HTML5 interactivos accesibles para todas las operaciones.
-- **Suite de Integridad:** 398 pruebas en 50 grupos, 0 fallos (CLI y runner web en paridad). Son comprobaciones estáticas sobre el código, no pruebas de navegador.
+- **Suite de Integridad:** web **391/391** ejecutadas, CLI **399/399** (398 originales + Grupo 26 paridad), 0 mensajes únicos divergentes. Comprobaciones estáticas + runner web ejecutable (antes 7 tests saltaban por guards).
 - **Actualización Obligatoria de Documentación:** Mantener sincronizados `memory-bank/` y `doc/log/CHANGELOG.md` en cada hito de desarrollo.

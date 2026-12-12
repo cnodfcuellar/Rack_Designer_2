@@ -136,7 +136,7 @@ Experiencia táctil ergonómica y paridad funcional 100% en pantallas móviles (
 | **Offline / PWA** | **Service Worker API** | Funcionamiento 100% offline y almacén en caché `rack-designer-next-cache-v54`. |
 | **Hojas de Cálculo** | **SheetJS (xlsx.full.min.js)** | Generación y parseo local de archivos Excel `.xlsx` y `.csv`. |
 | **Entorno IDE** | **Google Antigravity IDE** | Diseñado, optimizado y mantenido con estándares de ingeniería de Google Antigravity. |
-| **Aseguramiento** | **Suite de 398 Pruebas** | Verificación automatizada de consistencia de estado, criptografía y renderizado al 100% de éxito (50 grupos, 33 scripts). |
+| **Aseguramiento** | **Suite de 398 Pruebas** | Verificación automatizada de consistencia de estado, criptografía y renderizado al 100% de éxito (25 grupos, 33 scripts). |
 
 ![Arquitectura Integral en 5 Capas](doc/doc_img/doc_svg/architecture/architecture_current.svg)
 

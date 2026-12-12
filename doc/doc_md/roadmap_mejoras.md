@@ -352,7 +352,7 @@ Priorización basada en **impacto en producción** y **riesgo de no implementar*
 |---|---|---|---|---|
 | 5.1 | M-03 | ~~Optimización deepClone / historial~~ | `js/utils.js`, `js/store.js` | ✅ COMPLETADO (Algoritmo fastClone 4x más veloz, N=15 niveles acotados, snapshots livianos y 19 tests) |
 | 5.2 | M-04 | ~~Redibujado selectivo~~ | `js/ui/rack.js`, `js/store.js`, `js/main.js` | ✅ COMPLETADO (renderSingleRack atómico, coalescencia rAF 60 FPS, estado sucio y 20 tests) |
-| 5.3 | M-08 | ~~Suite de pruebas de integridad~~ | `tests/integrity_check.cjs`, `tests/index.html` | ✅ COMPLETADO (396 pruebas en 25 grupos, CLI y Web) |
+| 5.3 | M-08 | Suite de pruebas de integridad | `tests/integrity_check.cjs`, `tests/index.html` | ✅ COMPLETADO (398 pruebas en 25 grupos, CLI y Web) |
 | 5.4 | M-06 | ~~Actualización Service Worker~~ | `service-worker.js`, `main.js` | ✅ COMPLETADO (PWA Offline v50) |
 
 > [!TIP]

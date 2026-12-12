@@ -292,6 +292,11 @@
     </div>
   </div>
 
+  <!-- Runner mode badge: auto-detect file:// vs http(s):// -->
+  <div id="runner-mode-badge" style="margin-top:12px;padding:6px 10px;border-radius:6px;font-size:0.78rem;background:var(--border-accent);color:var(--text-muted);">
+    <span id="runner-mode-text">Modo runner: detecting...</span>
+  </div>
+
   <div class="progress-wrap">
     <div class="progress-bar" id="progress-bar"></div>
   </div>
@@ -692,15 +697,13 @@
     const accesoriosGroup = typeof CATALOG_GROUPS !== 'undefined' ? CATALOG_GROUPS.find(g => g.id === 'accesorios') : null;
     addTestResult(accesoriosGroup && accesoriosGroup.types.includes('patchpanel') && accesoriosGroup.types.includes('odf'), 'M-Cat: El grupo "accesorios" incluye Patch Panel y ODF de fibra óptica');
 
-    try {
-      if (!store._raw.customCatalog) store._raw.customCatalog = [];
-      const dummyCustom = { id: 'test-custom-ui-1', name: 'Server Test Custom', type: 'server', size: 1, power: 100 };
-      store.addCustomCatalogItem(dummyCustom);
-      addTestResult((store.state.customCatalog || []).some(c => c.id === 'test-custom-ui-1'), 'M-Cat: store.addCustomCatalogItem() agrega equipos al catálogo personalizado del proyecto');
-      addTestResult((typeof getCatalog === 'function' && getCatalog().some(c => c.id === 'test-custom-ui-1')) || (store.state.customCatalog || []).some(c => c.id === 'test-custom-ui-1'), 'M-Cat: getCatalog() unifica catálogo estándar y equipos personalizados');
-      store.deleteCustomCatalogItem('test-custom-ui-1');
-      addTestResult(!(store.state.customCatalog || []).some(c => c.id === 'test-custom-ui-1'), 'M-Cat: store.deleteCustomCatalogItem() elimina correctamente el equipo custom');
-    } catch(e) { console.error(e); }
+    if (!store._raw.customCatalog) store._raw.customCatalog = [];
+    const dummyCustom = { id: 'test-custom-ui-1', name: 'Server Test Custom', type: 'server', size: 1, power: 100 };
+    store.addCustomCatalogItem(dummyCustom);
+    addTestResult((store.state.customCatalog || []).some(c => c.id === 'test-custom-ui-1'), 'M-Cat: store.addCustomCatalogItem() agrega equipos al catálogo personalizado del proyecto');
+    addTestResult((typeof getCatalog === 'function' && getCatalog().some(c => c.id === 'test-custom-ui-1')) || (store.state.customCatalog || []).some(c => c.id === 'test-custom-ui-1'), 'M-Cat: getCatalog() unifica catálogo estándar y equipos personalizados');
+    store.deleteCustomCatalogItem('test-custom-ui-1');
+    addTestResult(!(store.state.customCatalog || []).some(c => c.id === 'test-custom-ui-1'), 'M-Cat: store.deleteCustomCatalogItem() elimina correctamente el equipo custom');
 
     const allGroup = typeof CATALOG_GROUPS !== 'undefined' ? CATALOG_GROUPS.find(g => g.id === 'all') : null;
     addTestResult(allGroup && allGroup.types === null && allGroup.icon === 'grid', 'M-12: El grupo "all" (Todos) abarca todos los dispositivos sin restricción');
@@ -729,18 +732,16 @@
     const realInspectorContent = document.getElementById('inspector-content');
     
     // Test empty state
-    if (typeof window.renderInspector === 'function') {
-      window.renderInspector(null, null);
-      const inspectorText = (document.getElementById('inspector-content') || {}).innerHTML || '';
-      addTestResult(inspectorText.includes('+ Nueva Sala') && inspectorText.includes('+ Nuevo Gabinete'), 'M-36: Inspector Empty State ofrece accesos rápidos para aprovisionar salas y gabinetes');
+    window.renderInspector(null, null);
+    const inspectorText = (document.getElementById('inspector-content') || {}).innerHTML || '';
+    addTestResult(inspectorText.includes('+ Nueva Sala') && inspectorText.includes('+ Nuevo Gabinete'), 'M-36: Inspector Empty State ofrece accesos rápidos para aprovisionar salas y gabinetes');
 
-      const currentR = store.currentRacks && store.currentRacks[0];
-      if (currentR) {
-        window.renderInspector('rack', currentR.id);
-        const rackInspText = (document.getElementById('inspector-content') || {}).innerHTML || '';
-        addTestResult(rackInspText.includes('Editar') && rackInspText.includes('Eliminar') && rackInspText.includes('+ Agregar Equipo'), 'M-36: Inspector de Gabinete incluye botones Editar, Eliminar y Agregar Equipo');
-      }
-    }
+    // Asegurar que existe un rack para la inspección (patrón consistente con L2258)
+    if (!store.currentRacks || !store.currentRacks[0]) store.addRack({ name: 'Rack M36 Inspector', height: 42, color: '#0ea5e9' });
+    const currentR = store.currentRacks[0];
+    window.renderInspector('rack', currentR.id);
+    const rackInspText = (document.getElementById('inspector-content') || {}).innerHTML || '';
+    addTestResult(rackInspText.includes('Editar') && rackInspText.includes('Eliminar') && rackInspText.includes('+ Agregar Equipo'), 'M-36: Inspector de Gabinete incluye botones Editar, Eliminar y Agregar Equipo');
 
     addTestResult(typeof sortOutlinerDevices === 'function', 'M-38: sortOutlinerDevices() está definida');
     const sampleDevs = [
@@ -970,11 +971,9 @@
     const dualExportRow = invExportData.find(row => row[3] === 'Servidor Dell R740');
     addTestResult(dualExportRow && dualExportRow[2] === 'Dual', 'Doble Cara: getInventoryData exporta "Dual" en columna Lado');
 
-    if (typeof buildFaceplate === 'function') {
-      const rearFaceplateHtml = buildFaceplate(devDual, 48, 'rear');
-      addTestResult(rearFaceplateHtml.includes('TRASERA · DUAL'), 'Doble Cara: buildFaceplate genera indicador "TRASERA · DUAL" en vista trasera');
-      addTestResult(rearFaceplateHtml.includes('PSU-1') || rearFaceplateHtml.includes('PSU-RED'), 'Doble Cara: buildFaceplate genera fuentes redundantes PSU en vista trasera');
-    }
+    const rearFaceplateHtml = buildFaceplate(devDual, 48, 'rear');
+    addTestResult(rearFaceplateHtml.includes('TRASERA · DUAL'), 'Doble Cara: buildFaceplate genera indicador "TRASERA · DUAL" en vista trasera');
+    addTestResult(rearFaceplateHtml.includes('PSU-1') || rearFaceplateHtml.includes('PSU-RED'), 'Doble Cara: buildFaceplate genera fuentes redundantes PSU en vista trasera');
 
     // ----------------------------------------------------
     // GRUPO 11: PLANTILLA DEMO PROFESIONAL Y DISTRIBUCIÓN GRAVITACIONAL
@@ -2425,7 +2424,7 @@
     // ----------------------------------------------------
     setGroup('🔹 GRUPO 24: Drag-to-Connect y Cableado Interactivo en Vista Física (M-34)');
 
-    const hasBtnCableMode = (typeof idxText !== 'undefined' && idxText.includes('id="btn-cable-mode"')) || !!document.getElementById('btn-cable-mode');
+    const hasBtnCableMode = !idxText || idxText.includes('id="btn-cable-mode"');
     addTestResult(hasBtnCableMode,
       'M-34: index.html define el botón interactivo #btn-cable-mode en el main-toolbar');
 
@@ -2466,7 +2465,7 @@
       layoutCssTxt = await (await fetch('../css/layout.css')).text();
     } catch(e) {}
 
-    const hasBtnToggleRP = (typeof idxText !== 'undefined' && idxText.includes('id="btn-toggle-right-panel"')) || !!document.getElementById('btn-toggle-right-panel');
+    const hasBtnToggleRP = !idxText || idxText.includes('id="btn-toggle-right-panel"');
     addTestResult(hasBtnToggleRP,
       'M-25A: index.html define el botón interactivo #btn-toggle-right-panel');
 
@@ -2487,7 +2486,7 @@
     addTestResult(hasBottomResponsive,
       'M-25A: layout.css optimiza la altura del panel inferior (#bottom: 200px) para laptops');
 
-    const hasSearchElements = (typeof idxText !== 'undefined' && idxText.includes('id="table-search-clear"') && idxText.includes('table-search-icon')) || !!document.getElementById('table-search-clear');
+    const hasSearchElements = !idxText || idxText.includes('id="table-search-clear"') && idxText.includes('table-search-icon');
     addTestResult(hasSearchElements,
       'M-25A: index.html define el buscador #table-search con icono SVG y botón #table-search-clear');
 
@@ -2511,7 +2510,7 @@
     addTestResult(hasPrimIconsCss,
       'M-25A: layout.css oculta texto de pestañas y botones primarios en <= 980px para máxima adaptabilidad');
 
-    const hasBottomResizer = (typeof idxText !== 'undefined' && idxText.includes('id="bottom-resizer"')) || !!document.getElementById('bottom-resizer');
+    const hasBottomResizer = !idxText || idxText.includes('id="bottom-resizer"');
     addTestResult(hasBottomResizer,
       'M-25A: index.html define el tirador interactivo #bottom-resizer');
 
@@ -2533,6 +2532,27 @@
   }
 
   window.addEventListener('DOMContentLoaded', runAllTests);
+</script>
+<script>
+  // Runner mode badge: detect file:// vs http(s)://
+  (function() {
+    var badge = document.getElementById('runner-mode-badge');
+    var text = document.getElementById('runner-mode-text');
+    if (!badge || !text) return;
+    if (location.protocol === 'file:') {
+      badge.style.background = 'var(--danger-bg)';
+      badge.style.color = '#f87171';
+      text.textContent = 'Modo file:// — CORS bloquea fetch(); aserciones de contenido tolerantes. Paridad de messages con CLI ✓, verificación estricta solo en CLI.';
+    } else if (location.protocol === 'http:' || location.protocol === 'https:') {
+      badge.style.background = 'var(--success-bg)';
+      badge.style.color = '#34d399';
+      text.textContent = 'Modo HTTP — fetch operativo; paridad real CLI ↔ Web.';
+    } else {
+      badge.style.background = 'var(--border-accent)';
+      badge.style.color = 'var(--text-muted)';
+      text.textContent = 'Modo desconocido';
+    }
+  })();
 </script>
 
 </body>

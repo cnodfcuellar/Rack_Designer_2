@@ -1964,6 +1964,33 @@ async function runTests() {
     'M-25A: layout.css colapsa textos a modo solo icono en .main-toolbar para evitar cortes en laptops y pantallas estrechas');
 
   // ----------------------------------------------------
+  // GRUPO 26: Validación de Paridad CLI ↔ Web
+  // ----------------------------------------------------
+  console.log('\n🔹 GRUPO 26: Validación de Paridad CLI ↔ Web');
+  // Extraer messages de addTestResult en index.html (web runner)
+  const webMsgSet = new Set();
+  const webLines = indexSrc25.split('\\n');
+  webLines.forEach(line => {
+    const m = line.match(/addTestResult\([^,]+,\\s*['"]([^'"]+)['"]/);
+    if (m) webMsgSet.add(m[1]);
+  });
+  // Extraer messages de assert en el propio CLI (sin contar la definición function)
+  const cliMsgSet = new Set();
+  const cliAll = fs.readFileSync(__filename, 'utf8').split('\\n');
+  cliAll.forEach(line => {
+    // Saltarse la definición: function assert(condition, message) { ... }
+    const m = line.match(/^\s*assert\([^,]+,\\s*['"]([^'"]+)['"]/);
+    if (m) cliMsgSet.add(m[1]);
+  });
+  const onlyCli = [...cliMsgSet].filter(m => !webMsgSet.has(m));
+  const onlyWeb = [...webMsgSet].filter(m => !cliMsgSet.has(m));
+  assert(onlyCli.length <= 3, `Paridad messages: CLI=${cliMsgSet.size} unique, web=${webMsgSet.size} unique (solo-CLI: ${onlyCli.length}, solo-web: ${onlyWeb.length})`);
+  if (onlyCli.length > 3 || onlyWeb.length > 0) {
+    const diff = [...new Set([...onlyCli, ...onlyWeb])].slice(0, 5).join('; ');
+    assert(false, `Divergencia messages: ${onlyCli.length} solo-CLI; ${onlyWeb.length} solo-web => ${diff}`);
+  }
+
+  // ----------------------------------------------------
   // RESUMEN FINAL
   // ----------------------------------------------------
   console.log('\n=================================================');
