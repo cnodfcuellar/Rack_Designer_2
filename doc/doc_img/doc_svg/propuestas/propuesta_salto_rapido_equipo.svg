@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 620" width="1320" height="620">
+  <defs>
+    <style>
+      .title { font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 24px; font-weight: 700; fill: #f0f4ff; }
+      .subtitle { font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 13px; fill: #8b9ab8; }
+      .step-num { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; fill: #0b0f19; }
+      .card-title { font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 15px; font-weight: 700; fill: #f0f4ff; }
+      .label { font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 12px; fill: #cbd5e1; }
+      .label-muted { font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 11px; fill: #94a3b8; }
+      .mono { font-family: 'JetBrains Mono', 'Consolas', monospace; font-size: 11px; }
+      .mono-sm { font-family: 'JetBrains Mono', 'Consolas', monospace; font-size: 10px; }
+      .badge { font-family: 'JetBrains Mono', 'Consolas', monospace; font-size: 10px; font-weight: 700; }
+    </style>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+  </defs>
+
+  <!-- Fondo -->
+  <rect width="1320" height="620" fill="#0b0f19"/>
+  <g stroke="#151c2e" stroke-width="1">
+    <path d="M0 100 H1320 M0 200 H1320 M0 300 H1320 M0 400 H1320 M0 500 H1320"/>
+    <path d="M120 0 V620 M240 0 V620 M360 0 V620 M480 0 V620 M600 0 V620 M720 0 V620 M840 0 V620 M960 0 V620 M1080 0 V620 M1200 0 V620"/>
+  </g>
+
+  <!-- Header -->
+  <rect x="30" y="24" width="1260" height="66" rx="8" fill="#151c2e" stroke="#2a3441" stroke-width="1.5"/>
+  <text x="54" y="53" class="title">Salto Rápido a un Equipo Concreto (focusDevice)</text>
+  <text x="54" y="74" class="subtitle">Cómo ir desde cualquier parte de la app hasta una Sala → Rack → Cara (Frontal/Trasera) → Equipo sin crear cables ni desplazarte a mano</text>
+
+  <!-- ==================== PASO 1: ORIGEN ==================== -->
+  <g transform="translate(30, 120)">
+    <rect width="300" height="350" rx="8" fill="#151c2e" stroke="#2a3441" stroke-width="1.5"/>
+    <circle cx="28" cy="28" r="13" fill="#38bdf8"/>
+    <text x="24" y="32" class="step-num">1</text>
+    <text x="50" y="33" class="card-title">Desde cualquier lugar</text>
+    <text x="20" y="58" class="label-muted">El usuario busca o elige el equipo destino</text>
+
+    <!-- Opción A: Ctrl+K -->
+    <rect x="20" y="78" width="260" height="106" rx="6" fill="#0b0f19" stroke="#38bdf8" stroke-width="1.4"/>
+    <text x="34" y="100" class="badge" fill="#38bdf8">A · BUSCADOR RÁPIDO (Ctrl + K)</text>
+    <rect x="34" y="114" width="232" height="28" rx="4" fill="#1e293b" stroke="#3b4b5e" stroke-width="1"/>
+    <text x="44" y="132" class="mono" fill="#f0f4ff">🔎 10.90.20.11</text>
+    <rect x="34" y="149" width="232" height="24" rx="4" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" stroke-width="1"/>
+    <text x="44" y="165" class="mono-sm" fill="#38bdf8">Sala B → Rack 104 → SRV-AD01</text>
+
+    <!-- Opción B: Tabla / Outliner -->
+    <rect x="20" y="200" width="260" height="62" rx="6" fill="#0b0f19" stroke="#2a3441" stroke-width="1.2"/>
+    <text x="34" y="222" class="badge" fill="#cbd5e1">B · TABLA O OUTLINER</text>
+    <text x="34" y="244" class="label-muted">Clic en botón 🎯 "Ir al equipo"</text>
+
+    <!-- Opción C: Alerta M-48 / M-49 -->
+    <rect x="20" y="276" width="260" height="54" rx="6" fill="#0b0f19" stroke="#2a3441" stroke-width="1.2"/>
+    <text x="34" y="298" class="badge" fill="#f59e0b">C · PUERTO OCUPADO / PDU</text>
+    <text x="34" y="317" class="label-muted">Clic en el equipo par conectado</text>
+  </g>
+
+  <!-- Flecha 1 -> 2 -->
+  <line x1="333" y1="295" x2="380" y2="295" stroke="#38bdf8" stroke-width="3" marker-end="url(#arrow-cyan)"/>
+
+  <!-- ==================== PASO 2: ACCIÓN AUTOMÁTICA ==================== -->
+  <g transform="translate(385, 120)">
+    <rect width="315" height="350" rx="8" fill="#151c2e" stroke="#38bdf8" stroke-width="1.5"/>
+    <circle cx="28" cy="28" r="13" fill="#38bdf8"/>
+    <text x="24" y="32" class="step-num">2</text>
+    <text x="50" y="33" class="card-title">focusDevice(deviceId)</text>
+    <text x="20" y="58" class="label-muted">Una sola función ejecuta 4 pasos seguidos</text>
+
+    <!-- 4 mini pasos -->
+    <rect x="22" y="80" width="271" height="52" rx="6" fill="#0b0f19" stroke="#2a3441" stroke-width="1.2"/>
+    <text x="36" y="102" class="mono" fill="#38bdf8">1. Cambiar de Sala</text>
+    <text x="36" y="120" class="label-muted">Activa la pestaña de la Sala del equipo</text>
+
+    <rect x="22" y="144" width="271" height="52" rx="6" fill="#0b0f19" stroke="#2a3441" stroke-width="1.2"/>
+    <text x="36" y="166" class="mono" fill="#38bdf8">2. Orientar el Rack</text>
+    <text x="36" y="184" class="label-muted">Gira a Frontal o Trasera según mountSide</text>
+
+    <rect x="22" y="208" width="271" height="52" rx="6" fill="#0b0f19" stroke="#2a3441" stroke-width="1.2"/>
+    <text x="36" y="230" class="mono" fill="#38bdf8">3. Enfocar y resaltar</text>
+    <text x="36" y="248" class="label-muted">Scroll suave al centro + destello en el equipo</text>
+
+    <rect x="22" y="272" width="271" height="52" rx="6" fill="#0b0f19" stroke="#2a3441" stroke-width="1.2"/>
+    <text x="36" y="294" class="mono" fill="#38bdf8">4. Abrir en Inspector</text>
+    <text x="36" y="312" class="label-muted">Muestra propiedades, IPs, puertos y carga</text>
+  </g>
+
+  <!-- Flecha 2 -> 3 (bifurcada) -->
+  <path d="M703 295 H740 V218 H768" fill="none" stroke="#10b981" stroke-width="2.5" marker-end="url(#arrow-green)"/>
+  <path d="M703 295 H740 V388 H768" fill="none" stroke="#10b981" stroke-width="2.5" marker-end="url(#arrow-green)"/>
+
+  <!-- ==================== PASO 3: RESULTADO EN VISTAS ==================== -->
+  <g transform="translate(772, 120)">
+    <rect width="518" height="350" rx="8" fill="#151c2e" stroke="#10b981" stroke-width="1.5"/>
+    <circle cx="28" cy="28" r="13" fill="#10b981"/>
+    <text x="24" y="32" class="step-num">3</text>
+    <text x="50" y="33" class="card-title">Resultado instantáneo en pantalla</text>
+
+    <!-- Vista Física -->
+    <rect x="20" y="64" width="478" height="148" rx="6" fill="#0b0f19" stroke="#2a3441" stroke-width="1.2"/>
+    <text x="34" y="86" class="badge" fill="#10b981">EN VISTA FÍSICA</text>
+    <!-- Salas -->
+    <rect x="34" y="98" width="64" height="20" rx="4" fill="#1e293b"/>
+    <text x="47" y="112" class="mono-sm" fill="#94a3b8">Sala A</text>
+    <rect x="104" y="98" width="64" height="20" rx="4" fill="rgba(56,189,248,0.2)" stroke="#38bdf8" stroke-width="1"/>
+    <text x="117" y="112" class="mono-sm" fill="#38bdf8">Sala B</text>
+    <rect x="174" y="98" width="64" height="20" rx="4" fill="#1e293b"/>
+    <text x="187" y="112" class="mono-sm" fill="#94a3b8">Sala C</text>
+
+    <!-- Rack resaltado -->
+    <rect x="34" y="128" width="230" height="72" rx="5" fill="#1e293b" stroke="#3b4b5e" stroke-width="1.2"/>
+    <text x="46" y="146" class="mono-sm" fill="#8b9ab8">Rack 104 · Cara Frontal</text>
+    <rect x="46" y="154" width="206" height="32" rx="4" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="2"/>
+    <text x="58" y="174" class="mono" fill="#f0f4ff">🎯 SRV-AD01 · U12-U13</text>
+
+    <!-- Inspector -->
+    <rect x="282" y="98" width="200" height="102" rx="5" fill="#151c2e" stroke="#38bdf8" stroke-width="1.2"/>
+    <text x="296" y="118" class="badge" fill="#38bdf8">INSPECTOR ABIERTO</text>
+    <text x="296" y="138" class="mono-sm" fill="#f0f4ff">Nombre: SRV-AD01</text>
+    <text x="296" y="156" class="mono-sm" fill="#cbd5e1">IP: 10.90.20.11</text>
+    <text x="296" y="174" class="mono-sm" fill="#cbd5e1">Ubic.: Sala B / R104</text>
+    <text x="296" y="191" class="mono-sm" fill="#f59e0b">Energía: 450W</text>
+
+    <!-- Vista Topología -->
+    <rect x="20" y="226" width="478" height="106" rx="6" fill="#0b0f19" stroke="#2a3441" stroke-width="1.2"/>
+    <text x="34" y="248" class="badge" fill="#10b981">EN VISTA TOPOLOGÍA (Canvas 2D)</text>
+    <circle cx="96" cy="288" r="14" fill="#1e293b" stroke="#4a5b73" stroke-width="1.5"/>
+    <line x1="110" y1="288" x2="184" y2="288" stroke="#38bdf8" stroke-width="2"/>
+    <circle cx="204" cy="288" r="20" fill="rgba(56,189,248,0.2)" stroke="#38bdf8" stroke-width="2.5"/>
+    <text x="193" y="292" class="mono-sm" fill="#f0f4ff">AD01</text>
+    <line x1="224" y1="288" x2="296" y2="288" stroke="#4a5b73" stroke-width="1.5"/>
+    <circle cx="310" cy="288" r="14" fill="#1e293b" stroke="#4a5b73" stroke-width="1.5"/>
+    <text x="348" y="284" class="label" fill="#f0f4ff">Pan automático al nodo</text>
+    <text x="348" y="303" class="label-muted">centrado en pantalla + resaltado</text>
+  </g>
+
+  <!-- ==================== FOOTER ACLARATORIO ==================== -->
+  <rect x="30" y="494" width="1260" height="96" rx="8" fill="#151c2e" stroke="#2a3441" stroke-width="1.5"/>
+  <text x="54" y="528" class="card-title">Diferencia clave</text>
+  <rect x="54" y="542" width="590" height="32" rx="5" fill="rgba(56,189,248,0.10)" stroke="#38bdf8" stroke-width="1"/>
+  <text x="70" y="562" class="label"><tspan fill="#38bdf8" font-weight="700">Esto NO crea cables ni modifica datos:</tspan> solo navega y apunta rápido al equipo.</text>
+
+  <rect x="668" y="542" width="598" height="32" rx="5" fill="rgba(245,158,11,0.10)" stroke="#f59e0b" stroke-width="1"/>
+  <text x="684" y="562" class="label"><tspan fill="#f59e0b" font-weight="700">Sirve también con M-48 y M-49:</tspan> clic en equipo par / PDU te lleva directo allá.</text>
+</svg>

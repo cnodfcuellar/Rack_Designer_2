@@ -1991,6 +1991,22 @@ async function runTests() {
   }
 
   // ----------------------------------------------------
+  // GRUPO 27: Sincronización de memory-bank con el código real
+  // ----------------------------------------------------
+  console.log('\n🔹 GRUPO 27: Sincronización de memory-bank con el código real');
+  const swSrc27 = fs.readFileSync(path.join(__dirname, '..', 'service-worker.js'), 'utf8');
+  const cacheMatch27 = swSrc27.match(/const\s+CACHE_NAME\s*=\s*['"]([^'"]+)['"]/);
+  const actualCacheName27 = cacheMatch27 ? cacheMatch27[1] : '';
+  const activeCtx27 = fs.readFileSync(path.join(__dirname, '..', 'memory-bank', 'activeContext.md'), 'utf8');
+  assert(Boolean(actualCacheName27) && activeCtx27.includes(actualCacheName27),
+    `memory-bank: activeContext.md coincide con CACHE_NAME actual (${actualCacheName27})`);
+
+  const actualScriptCount27 = (indexSrc25.match(/<script\s+src=/g) || []).length;
+  const techCtx27 = fs.readFileSync(path.join(__dirname, '..', 'memory-bank', 'techContext.md'), 'utf8');
+  assert(techCtx27.includes(`${actualScriptCount27} etiquetas \`<script>\``),
+    `memory-bank: techContext.md coincide con el total de <script src=> en index.html (${actualScriptCount27})`);
+
+  // ----------------------------------------------------
   // RESUMEN FINAL
   // ----------------------------------------------------
   console.log('\n=================================================');

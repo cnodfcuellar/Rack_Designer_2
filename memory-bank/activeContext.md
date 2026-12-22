@@ -1,7 +1,7 @@
 # Active Context
 
 ## Current Work Focus
-Se implementó con éxito **`M-25A: Responsive Laptop & Modo Móvil Integral (Drawers, Bottom Sheet, Filtro Lupa, Scroll Horizontal y Modales Opacos)`**, elevando la suite de integridad a **391 pruebas web + 399 CLI con 100% de éxito (25 grupos, 0 fallos)**. Paridad de messages: 0 únicas en ambos sentidos. Se eliminaron 7 guards condicionales en `tests/index.html` para alinear la ejecución web con el CLI (390→391 pruebas ejecutadas).
+Se implementó con éxito **`M-25A: Responsive Laptop & Modo Móvil Integral (Drawers, Bottom Sheet, Filtro Lupa, Scroll Horizontal y Modales Opacos)`**, y tras la alineación del runner web, el Grupo 26 de paridad y el Grupo 27 de sincronización de memoria, la suite de integridad está en **391/391 pruebas web ejecutadas + 401/401 CLI (27 grupos, 0 fallos)**. Paridad de messages: 0 únicas en ambos sentidos. Service Worker actual: **`rack-designer-next-cache-v55`**.
 
 El sistema cuenta ahora con:
 - Off-Canvas Drawers para Catálogo (`#sidebar`) e Inspector (`#right-panel`) con backdrop oscuro (`#mobile-overlay`) y jerarquía de capas optimizada (`z-index: 10000`).
@@ -12,9 +12,16 @@ El sistema cuenta ahora con:
 
 El ciclo activo de propuestas de mejora (`mejoras.md`) ha sido formalmente concluido y archivado en [`doc/doc_md/historico/mejoras_archivadas.md`](../doc/doc_md/historico/mejoras_archivadas.md). El archivo activo de la raíz ha sido eliminado y se retiraron las reglas de recordatorio automático en `.agents/AGENTS.md`.
 
-## Recent Changes (Octubre 2026)
+## Recent Changes (Octubre–Diciembre 2026)
+- **[2026-12-21] Topología — Corregido fondo hexagonal (SW v54 → v55):** En `js/ui/topology/TopologyRenderer.js`, se rotó el ángulo de los vértices en `- Math.PI / 6` (30°) para alinear la orientación *pointy-top* con la grilla `hexW/hexH` y lograr teselado tipo panal sin solapamientos.
+- **[2026-12-21] Gobernanza & Calidad — GRUPO 27 (sincronización automática de `memory-bank/`):** Añadido checklist concreto en `.agents/AGENTS.md` y 2 verificaciones en `tests/integrity_check.cjs` (`CACHE_NAME` y conteo de `<script src=` en `index.html`). Suite CLI en **401/401 (27 grupos)**.
+- **[2026-12-12] Calidad — Runner web alineado con CLI (390→391 ejecutadas):** Eliminados 7 guards condicionales en `tests/index.html` (M-Cat, M-36 y Doble Cara) para que siempre se ejecuten. Estado verificado: CLI **399/399** (26 grupos, incluye Grupo 26 de paridad), paridad de messages sin diferencias.
+- **[2026-11-30] Calidad & Store — `M-13` corregida y duplicados eliminados (SW v53 → v54):**
+  - `tests/integrity_check.cjs` y `tests/index.html`: aserción `M-13` actualizada al contrato real de `.floor-section` (`width: fit-content` y `min-width: 280px`).
+  - `js/store.js`: eliminadas las definiciones duplicadas de `addCustomCatalogItem` y `deleteCustomCatalogItem` (62 métodos, 0 duplicados), preservando el flag `isCustom: true` y la emisión de `item`.
+  - `service-worker.js`: `CACHE_NAME` actualizado a **`rack-designer-next-cache-v54`**.
 - **[2026-11-30] PWA & Design Tokens — Service Worker reparado y acento unificado:**
-  - `service-worker.js`: eliminadas 3 rutas inexistentes del precache (rompían `cache.addAll()` y con ello todo el modo offline), añadidos 5 módulos de arranque que faltaban (`auth/crypto.js`, `modals/Globals.js`, `modals/ImportModal.js`, `topology/TopologySkins.js`, `topology/TopologyOrchestrator.js`), manifiesto corregido a `json/manifest.json`, `ignoreSearch` en `caches.match` y caché **v53**.
+  - `service-worker.js`: eliminadas 3 rutas inexistentes del precache (rompían `cache.addAll()` y con ello todo el modo offline), añadidos 5 módulos de arranque que faltaban (`auth/crypto.js`, `modals/Globals.js`, `modals/ImportModal.js`, `topology/TopologySkins.js`, `topology/TopologyOrchestrator.js`), manifiesto corregido a `json/manifest.json`, `ignoreSearch` en `caches.match` y caché v53 (luego v54 el mismo día).
   - `css/variables.css`: `--accent` pasa de `#0ea5e9` a `#38bdf8`, alineado con DESIGN.md y los SVG. `style.css` a `?v=52` y `index.html` a `css/style.css?v=57`.
 - **[2026-11-30] UI & Design System — Colores hardcodeados erradicados:** 18 hex en `js/ui/**` sustituidos por variables semánticas; DESIGN.md corregido (iconos SVG propios en vez de FontAwesome, excepción documentada para colores-dato).
 - **[2026-11-30] Gobernanza — Revisión integral de `.agents/AGENTS.md`:**
@@ -52,10 +59,10 @@ El ciclo activo de propuestas de mejora (`mejoras.md`) ha sido formalmente concl
 
 ## Next Steps
 1. Mantenimiento del sistema y atención a nuevos requerimientos funcionales del usuario.
-2. Mantener la suite en **398/398** y actualizar ambos runners a la vez (`tests/integrity_check.cjs` y `tests/index.html`).
+2. Mantener la suite en **401/401 CLI (27 grupos)** y **391/391 web**, actualizando ambos runners cuando aplique (`tests/integrity_check.cjs` y `tests/index.html`).
 
 ## Active Decisions & Considerations
 - **100% Vanilla JS + CSS3 + HTML5:** Arquitectura reactiva con Proxy nativo ES6 sin dependencias de compilación.
 - **Cero Diálogos Bloqueantes:** Modales HTML5 interactivos accesibles para todas las operaciones.
-- **Suite de Integridad:** web **391/391** ejecutadas, CLI **399/399** (398 originales + Grupo 26 paridad), 0 mensajes únicos divergentes. Comprobaciones estáticas + runner web ejecutable (antes 7 tests saltaban por guards).
+- **Suite de Integridad:** web **391/391** ejecutadas, CLI **399/399** (26 grupos, incluye Grupo 26 de paridad), 0 mensajes únicos divergentes. Comprobaciones estáticas + runner web ejecutable (antes 7 tests saltaban por guards).
 - **Actualización Obligatoria de Documentación:** Mantener sincronizados `memory-bank/` y `doc/log/CHANGELOG.md` en cada hito de desarrollo.

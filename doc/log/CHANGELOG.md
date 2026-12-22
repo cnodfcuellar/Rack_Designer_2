@@ -1,3 +1,16 @@
+## [2026-12-21] Topología — Corrección del patrón de fondo hexagonal (`SW v54 → v55`)
+
+- **`js/ui/topology/TopologyRenderer.js`:** en `pattern === 'hexagon'`, se rotó el ángulo de cada vértice en `- Math.PI / 6` (30°) para que la orientación *pointy-top* coincida con el espaciado de la grilla (`hexW = hr * Math.sqrt(3)`, `hexH = hr * 1.5`) y los hexágonos encajen sin solaparse.
+- **`service-worker.js`:** `CACHE_NAME` incrementado a `rack-designer-next-cache-v55`.
+- **`memory-bank/activeContext.md`:** sincronizado con `v55`.
+
+## [2026-12-21] Gobernanza & Calidad — Sincronización automática de `memory-bank/` (GRUPO 27, 401/401 CLI)
+
+- **`.agents/AGENTS.md`:** regla de «Actualización de memoria» reemplazada por un checklist concreto al cerrar cambios de código, `CACHE_NAME`, `<script>` o pruebas.
+- **`tests/integrity_check.cjs`:** añadido **`GRUPO 27`** (2 pruebas) que verifica que `activeContext.md` incluya el `CACHE_NAME` real de `service-worker.js` y que `techContext.md` coincida con el conteo real de `<script src=` en `index.html`.
+- **`memory-bank/`:** sincronizados `activeContext.md`, `techContext.md` y `progress.md` con `rack-designer-next-cache-v54`, `33` scripts y `6` módulos de topología.
+- **Resultado:** `node tests/integrity_check.cjs` → **401 pasadas, 0 falladas**.
+
 ## [2026-12-12] Calidad — Runner web: se eliminaron 7 guards condicionales para alinear con el CLI (390→391 pruebas ejecutadas)
 
 - **`tests/index.html`:** se removieron 3 guards `try/catch`/`if` alrededor de tests M-Cat y M-36, y 1 guard `if (typeof buildFaceplate)` alrededor de tests Doble Cara (GRUPO 26). Ahora los 7 tests que antes se silenciosamente saltan se ejecutan siempre, igual que en el runner CLI.

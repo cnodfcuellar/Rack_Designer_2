@@ -86,8 +86,9 @@ function drawTopo() {
         const cx = x + offsetX;
         const cy = y;
         for (let i = 0; i < 6; i++) {
-          const hpx = cx + hr * Math.cos(ha * i);
-          const hpy = cy + hr * Math.sin(ha * i);
+          const angle = ha * i - Math.PI / 6; // Orientación pointy-top para encajar con hexW/hexH
+          const hpx = cx + hr * Math.cos(angle);
+          const hpy = cy + hr * Math.sin(angle);
           if (i === 0) ctx.moveTo(hpx, hpy);
           else ctx.lineTo(hpx, hpy);
         }
