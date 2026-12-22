@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1380 700" width="1380" height="700">
+  <defs>
+    <style>
+      .title { font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 24px; font-weight: 700; fill: #f0f4ff; }
+      .subtitle { font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 13px; fill: #8b9ab8; }
+      .step-num { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; fill: #0b0f19; }
+      .card-title { font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 15px; font-weight: 700; fill: #f0f4ff; }
+      .label { font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 12px; fill: #cbd5e1; }
+      .label-muted { font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 11px; fill: #94a3b8; }
+      .mono { font-family: 'JetBrains Mono', 'Consolas', monospace; font-size: 11px; }
+      .mono-sm { font-family: 'JetBrains Mono', 'Consolas', monospace; font-size: 10px; }
+      .badge { font-family: 'JetBrains Mono', 'Consolas', monospace; font-size: 9.5px; font-weight: 700; }
+    </style>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+  </defs>
+
+  <!-- Fondo -->
+  <rect width="1380" height="700" fill="#0b0f19"/>
+  <g stroke="#151c2e" stroke-width="1">
+    <path d="M0 100 H1380 M0 200 H1380 M0 300 H1380 M0 400 H1380 M0 500 H1380 M0 600 H1380"/>
+    <path d="M120 0 V700 M240 0 V700 M360 0 V700 M480 0 V700 M600 0 V700 M720 0 V700 M840 0 V700 M960 0 V700 M1080 0 V700 M1200 0 V700 M1320 0 V700"/>
+  </g>
+
+  <!-- Header -->
+  <rect x="30" y="24" width="1320" height="66" rx="8" fill="#151c2e" stroke="#2a3441" stroke-width="1.5"/>
+  <text x="54" y="53" class="title">Vista de Equipo Genérica (Basada en Datos)</text>
+  <text x="54" y="74" class="subtitle">1 solo motor reutilizable para todos los tipos de equipos — sin dibujar una pantalla distinta para cada modelo</text>
+
+  <!-- ==================== COLUMNA 1: CUALQUIER EQUIPO ==================== -->
+  <g transform="translate(30, 118)">
+    <rect width="265" height="442" rx="8" fill="#151c2e" stroke="#2a3441" stroke-width="1.5"/>
+    <circle cx="28" cy="28" r="13" fill="#38bdf8"/>
+    <text x="24" y="32" class="step-num">1</text>
+    <text x="50" y="33" class="card-title">Cualquier equipo</text>
+    <text x="20" y="58" class="label-muted">Entrada: el objeto device + su tamaño U</text>
+
+    <!-- Switch -->
+    <rect x="20" y="78" width="225" height="68" rx="6" fill="#0b0f19" stroke="#38bdf8" stroke-width="1.2"/>
+    <text x="34" y="100" class="mono" fill="#f0f4ff">Switch 24P / 48P</text>
+    <text x="34" y="118" class="mono-sm" fill="#38bdf8">1U · 24 RJ45 · 4 SFP+</text>
+    <text x="34" y="134" class="mono-sm" fill="#f59e0b">Rear: PSU-A / PSU-B</text>
+
+    <!-- Servidor -->
+    <rect x="20" y="160" width="225" height="68" rx="6" fill="#0b0f19" stroke="#4a5b73" stroke-width="1.2"/>
+    <text x="34" y="182" class="mono" fill="#f0f4ff">Servidor Rack 2U</text>
+    <text x="34" y="200" class="mono-sm" fill="#38bdf8">2U · 4 RJ45 · 2 SFP</text>
+    <text x="34" y="216" class="mono-sm" fill="#f59e0b">Rear: PSU-A / PSU-B</text>
+
+    <!-- UPS / PDU -->
+    <rect x="20" y="242" width="225" height="68" rx="6" fill="#0b0f19" stroke="#f59e0b" stroke-width="1.2"/>
+    <text x="34" y="264" class="mono" fill="#f0f4ff">UPS / PDU</text>
+    <text x="34" y="282" class="mono-sm" fill="#38bdf8">Mgmt: 1 RJ45</text>
+    <text x="34" y="298" class="mono-sm" fill="#f59e0b">Tomas: C13 / C19 / NEMA</text>
+
+    <!-- Cámara / Custom -->
+    <rect x="20" y="324" width="225" height="68" rx="6" fill="#0b0f19" stroke="#10b981" stroke-width="1.2"/>
+    <text x="34" y="346" class="mono" fill="#f0f4ff">Cámara / NVR / Custom</text>
+    <text x="34" y="364" class="mono-sm" fill="#38bdf8">1–N puertos de red</text>
+    <text x="34" y="380" class="mono-sm" fill="#94a3b8">Sin diseño especial requerido</text>
+
+    <text x="20" y="420" class="label-muted">✓ También funciona con equipos futuros.</text>
+  </g>
+
+  <!-- Flecha 1 -> 2 -->
+  <line x1="298" y1="338" x2="328" y2="338" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrow-cyan)"/>
+
+  <!-- ==================== COLUMNA 2: DATOS (STORE) ==================== -->
+  <g transform="translate(332, 118)">
+    <rect width="248" height="442" rx="8" fill="#151c2e" stroke="#38bdf8" stroke-width="1.5"/>
+    <circle cx="28" cy="28" r="13" fill="#38bdf8"/>
+    <text x="24" y="32" class="step-num">2</text>
+    <text x="50" y="33" class="card-title">Fuente única</text>
+    <text x="18" y="58" class="mono-sm" fill="#38bdf8">store.getDevicePorts(id)</text>
+
+    <rect x="18" y="78" width="212" height="236" rx="6" fill="#0b0f19" stroke="#2a3441" stroke-width="1.2"/>
+    <text x="30" y="100" class="mono-sm" fill="#8b9ab8">// Ejemplo de salida:</text>
+    <text x="30" y="122" class="mono-sm" fill="#cbd5e1">[</text>
+    <text x="40" y="140" class="mono-sm" fill="#38bdf8">{ name: "Gi1/0/1",</text>
+    <text x="48" y="156" class="mono-sm" fill="#94a3b8">side: "front",</text>
+    <text x="48" y="172" class="mono-sm" fill="#94a3b8">kind: "data",</text>
+    <text x="48" y="188" class="mono-sm" fill="#f43f5e">isOccupied: true },</text>
+
+    <text x="40" y="216" class="mono-sm" fill="#f59e0b">{ name: "PSU-A (C14)",</text>
+    <text x="48" y="232" class="mono-sm" fill="#94a3b8">side: "rear",</text>
+    <text x="48" y="248" class="mono-sm" fill="#94a3b8">kind: "power",</text>
+    <text x="48" y="264" class="mono-sm" fill="#10b981">isOccupied: false }</text>
+    <text x="30" y="286" class="mono-sm" fill="#cbd5e1">]</text>
+
+    <rect x="18" y="330" width="212" height="90" rx="6" fill="rgba(56,189,248,0.08)" stroke="#38bdf8" stroke-width="1"/>
+    <text x="30" y="354" class="badge" fill="#38bdf8">REGLA CLAVE</text>
+    <text x="30" y="376" class="label-muted">La UI NO pregunta el modelo</text>
+    <text x="30" y="394" class="label-muted">del equipo; solo lee su lista</text>
+    <text x="30" y="410" class="label-muted">de puertos, cara y estado.</text>
+  </g>
+
+  <!-- Flecha 2 -> 3 -->
+  <line x1="583" y1="338" x2="613" y2="338" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrow-cyan)"/>
+
+  <!-- ==================== COLUMNA 3: MOTOR GENÉRICO ==================== -->
+  <g transform="translate(617, 118)">
+    <rect width="340" height="442" rx="8" fill="#151c2e" stroke="#38bdf8" stroke-width="1.5"/>
+    <circle cx="28" cy="28" r="13" fill="#38bdf8"/>
+    <text x="24" y="32" class="step-num">3</text>
+    <text x="50" y="33" class="card-title">1 Motor de bloques SVG</text>
+    <text x="20" y="58" class="label-muted">Agrupa por cara (Front/Rear) y familia</text>
+
+    <!-- Bloque 1: RJ45 -->
+    <rect x="20" y="78" width="300" height="82" rx="6" fill="#0b0f19" stroke="#38bdf8" stroke-width="1.2"/>
+    <text x="34" y="100" class="badge" fill="#38bdf8">BLOQUE RJ45 / ETHERNET</text>
+    <g transform="translate(34, 112)">
+      <rect x="0" y="0" width="24" height="22" rx="3" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
+      <rect x="30" y="0" width="24" height="22" rx="3" fill="rgba(244,63,94,0.2)" stroke="#f43f5e" stroke-width="1.5"/>
+      <rect x="60" y="0" width="24" height="22" rx="3" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
+      <rect x="90" y="0" width="24" height="22" rx="3" fill="rgba(244,63,94,0.2)" stroke="#f43f5e" stroke-width="1.5"/>
+      <rect x="120" y="0" width="24" height="22" rx="3" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
+      <text x="158" y="15" class="label-muted">Auto-filas (12/24)</text>
+    </g>
+
+    <!-- Bloque 2: SFP -->
+    <rect x="20" y="174" width="300" height="82" rx="6" fill="#0b0f19" stroke="#4a5b73" stroke-width="1.2"/>
+    <text x="34" y="196" class="badge" fill="#cbd5e1">BLOQUE FIBRA / SFP / SFP+</text>
+    <g transform="translate(34, 208)">
+      <rect x="0" y="0" width="34" height="22" rx="3" fill="rgba(244,63,94,0.2)" stroke="#f43f5e" stroke-width="1.5"/>
+      <rect x="42" y="0" width="34" height="22" rx="3" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
+      <rect x="84" y="0" width="34" height="22" rx="3" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
+      <text x="132" y="15" class="label-muted">Slots ópticos</text>
+    </g>
+
+    <!-- Bloque 3: Eléctrico -->
+    <rect x="20" y="270" width="300" height="82" rx="6" fill="#0b0f19" stroke="#f59e0b" stroke-width="1.2"/>
+    <text x="34" y="292" class="badge" fill="#f59e0b">BLOQUE ELÉCTRICO (M-49)</text>
+    <g transform="translate(34, 304)">
+      <rect x="0" y="0" width="38" height="26" rx="4" fill="rgba(245,158,11,0.18)" stroke="#f59e0b" stroke-width="1.5"/>
+      <text x="8" y="17" class="mono-sm" fill="#f59e0b">C14</text>
+      <rect x="46" y="0" width="38" height="26" rx="4" fill="rgba(245,158,11,0.18)" stroke="#f59e0b" stroke-width="1.5"/>
+      <text x="54" y="17" class="mono-sm" fill="#f59e0b">C13</text>
+      <rect x="92" y="0" width="38" height="26" rx="4" fill="#1e293b" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="3,2"/>
+      <text x="100" y="17" class="mono-sm" fill="#f59e0b">C19</text>
+      <text x="142" y="17" class="label-muted">Tomas / PSU</text>
+    </g>
+
+    <!-- Decoración opcional -->
+    <rect x="20" y="366" width="300" height="54" rx="6" fill="#1e293b" stroke="#3b4b5e" stroke-width="1" stroke-dasharray="4,3"/>
+    <text x="34" y="388" class="badge" fill="#cbd5e1">CAPA DECORATIVA (OPCIONAL)</text>
+    <text x="34" y="407" class="label-muted">Discos (server), ventiladores, LCD (UPS)</text>
+  </g>
+
+  <!-- Flecha 3 -> 4 -->
+  <line x1="960" y1="338" x2="990" y2="338" stroke="#10b981" stroke-width="2.5" marker-end="url(#arrow-green)"/>
+
+  <!-- ==================== COLUMNA 4: MISMA VISTA FINAL ==================== -->
+  <g transform="translate(994, 118)">
+    <rect width="356" height="442" rx="8" fill="#151c2e" stroke="#10b981" stroke-width="1.5"/>
+    <circle cx="28" cy="28" r="13" fill="#10b981"/>
+    <text x="24" y="32" class="step-num">4</text>
+    <text x="50" y="33" class="card-title">Misma Vista Final (100%)</text>
+    <text x="20" y="58" class="label-muted">Idéntica estructura para cualquier equipo</text>
+
+    <!-- Mini mockup Header -->
+    <rect x="20" y="76" width="316" height="36" rx="5" fill="#0b0f19" stroke="#2a3441" stroke-width="1"/>
+    <text x="32" y="98" class="mono-sm" fill="#f0f4ff">← Rack · Nombre · U · W</text>
+    <rect x="228" y="84" width="98" height="20" rx="4" fill="#1e293b"/>
+    <text x="236" y="98" class="mono-sm" fill="#38bdf8">Front|Rear|Both</text>
+
+    <!-- Mini mockup Front -->
+    <rect x="20" y="122" width="316" height="82" rx="5" fill="#0b0f19" stroke="#38bdf8" stroke-width="1.2"/>
+    <text x="32" y="140" class="badge" fill="#38bdf8">FRONT PANEL (auto según U)</text>
+    <rect x="32" y="150" width="292" height="40" rx="4" fill="#1e293b" stroke="#3b4b5e" stroke-width="1"/>
+    <rect x="44" y="160" width="18" height="18" rx="2" fill="#10b981"/>
+    <rect x="68" y="160" width="18" height="18" rx="2" fill="#f43f5e"/>
+    <rect x="92" y="160" width="18" height="18" rx="2" fill="#10b981"/>
+    <rect x="116" y="160" width="18" height="18" rx="2" fill="#f43f5e"/>
+    <rect x="150" y="160" width="26" height="18" rx="2" fill="#f43f5e"/>
+    <rect x="182" y="160" width="26" height="18" rx="2" fill="#10b981"/>
+    <text x="220" y="173" class="label-muted">Tooltip M-48</text>
+
+    <!-- Mini mockup Rear -->
+    <rect x="20" y="214" width="316" height="62" rx="5" fill="#0b0f19" stroke="#f59e0b" stroke-width="1.2"/>
+    <text x="32" y="232" class="badge" fill="#f59e0b">REAR PANEL (si aplica)</text>
+    <rect x="32" y="240" width="66" height="24" rx="3" fill="rgba(245,158,11,0.18)" stroke="#f59e0b" stroke-width="1"/>
+    <text x="42" y="256" class="mono-sm" fill="#f59e0b">PSU-A</text>
+    <rect x="108" y="240" width="66" height="24" rx="3" fill="rgba(245,158,11,0.18)" stroke="#f59e0b" stroke-width="1"/>
+    <text x="118" y="256" class="mono-sm" fill="#f59e0b">PSU-B</text>
+    <text x="190" y="256" class="label-muted">Entradas C14/C19</text>
+
+    <!-- Mini mockup Tabla -->
+    <rect x="20" y="286" width="316" height="90" rx="5" fill="#0b0f19" stroke="#2a3441" stroke-width="1.2"/>
+    <text x="32" y="305" class="badge" fill="#cbd5e1">TABLA ÚNICA (Datos + Energía)</text>
+    <line x1="30" y1="316" x2="326" y2="316" stroke="#2a3441" stroke-width="1"/>
+    <text x="32" y="334" class="mono-sm" fill="#38bdf8">Gi1/0/2  Front  ● Ocupado → SRV-AD01</text>
+    <text x="32" y="352" class="mono-sm" fill="#f59e0b">PSU-A    Rear   ● Ocupado → PDU-A</text>
+    <text x="32" y="368" class="mono-sm" fill="#10b981">PSU-B    Rear   ● Libre</text>
+
+    <!-- Solo UPS/PDU -->
+    <rect x="20" y="386" width="316" height="36" rx="5" fill="rgba(245,158,11,0.08)" stroke="#f59e0b" stroke-width="1"/>
+    <text x="32" y="408" class="mono-sm" fill="#f59e0b">Solo UPS/PDU: barra carga 570W / 2400W</text>
+  </g>
+
+  <!-- ==================== FOOTER ==================== -->
+  <rect x="30" y="582" width="1320" height="92" rx="8" fill="#151c2e" stroke="#2a3441" stroke-width="1.5"/>
+  <text x="54" y="614" class="card-title">Ventaja principal</text>
+  <text x="54" y="638" class="label">• Cero mantenimiento duplicado: si mañana agregas un nuevo tipo de equipo, la Vista de Equipo ya lo soporta automáticamente.</text>
+  <text x="54" y="658" class="label">• Reutiliza exactamente los mismos datos y validaciones de <tspan fill="#38bdf8" font-family="JetBrains Mono">M-48</tspan> (puertos ocupados) y <tspan fill="#f59e0b" font-family="JetBrains Mono">M-49</tspan> (cableado eléctrico).</text>
+</svg>

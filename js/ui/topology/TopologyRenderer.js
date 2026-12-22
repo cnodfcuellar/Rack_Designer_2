@@ -96,6 +96,48 @@ function drawTopo() {
       }
     }
     ctx.stroke();
+  } else if (pattern === 'isometric') {
+    const minorColor = isSepia ? 'rgba(90, 65, 35, 0.08)' : (isLight ? 'rgba(0, 0, 0, 0.06)' : 'rgba(255, 255, 255, 0.05)');
+    const majorColor = isSepia ? 'rgba(90, 65, 35, 0.17)' : (isLight ? 'rgba(0, 0, 0, 0.14)' : 'rgba(255, 255, 255, 0.12)');
+    const colW = 24;                        // Distancia entre líneas verticales
+    const tan30 = Math.tan(Math.PI / 6);    // 1 / √3
+    const stepY = 2 * colW * tan30;         // Paso vertical entre diagonales (triángulos equiláteros exactos)
+    const spanY = W * tan30;
+    const kMin = Math.floor(-spanY / stepY) - 1;
+    const kMax = Math.ceil((H + spanY) / stepY) + 1;
+    const iMax = Math.ceil(W / colW) + 1;
+    const majorEvery = 4;
+
+    const drawIsoFamily = (isMajor) => {
+      ctx.strokeStyle = isMajor ? majorColor : minorColor;
+      ctx.lineWidth = isMajor ? 1.15 : 0.85;
+      ctx.beginPath();
+      // Verticales
+      for (let i = 0; i <= iMax; i++) {
+        if ((i % majorEvery === 0) !== isMajor) continue;
+        const x = i * colW;
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, H);
+      }
+      // Diagonales +30°
+      for (let k = kMin; k <= kMax; k++) {
+        if ((((k % majorEvery) + majorEvery) % majorEvery === 0) !== isMajor) continue;
+        const y0 = k * stepY;
+        ctx.moveTo(0, y0);
+        ctx.lineTo(W, y0 + spanY);
+      }
+      // Diagonales -30°
+      for (let m = kMin; m <= kMax; m++) {
+        if ((((m % majorEvery) + majorEvery) % majorEvery === 0) !== isMajor) continue;
+        const y0 = m * stepY;
+        ctx.moveTo(0, y0);
+        ctx.lineTo(W, y0 - spanY);
+      }
+      ctx.stroke();
+    };
+
+    drawIsoFamily(false);
+    drawIsoFamily(true);
   }
 
   const zoom = store._raw.topoZoom || 1;

@@ -73,3 +73,32 @@
 ### M-47 · Incremento de caché PWA y cierre en CHANGELOG
 - Incrementar `CACHE_NAME` en `service-worker.js` (`v54` → `v55`) al liberar cambios.
 - Registrar cada mejora completada en `doc/log/CHANGELOG.md`.
+
+---
+
+## 🟣 Usabilidad Visual — Topología
+
+### M-50 · Imagen de fondo / mapa o plano en Topología
+- **Objetivo:** Permitir cargar un plano arquitectónico, mapa de sala/campus o imagen de referencia como fondo del lienzo de Topología (Canvas 2D) para ayudar al usuario a ubicar racks, salas y equipos en contexto real.
+- **Archivos involucrados:** `index.html`, `js/ui/topology/TopologyState.js`, `js/ui/topology/TopologyRenderer.js`, `js/ui/topology/TopologyOrchestrator.js` y `js/store.js`.
+- **Cambio:**
+  - Agregar opción de imagen de fondo personalizada junto a los patrones actuales (`dots`, `grid`, `hexagon`) mediante carga local (`FileReader` → DataURL, reutilizando el patrón existente de `TopologySkins.js`) y botón para quitarla.
+  - Dibujar la imagen en `TopologyRenderer.js` **dentro de la transformación de `pan`/`zoom`** (a diferencia de los patrones de pantalla) para que las salas y racks queden anclados a su posición real sobre el mapa al hacer zoom o arrastrar.
+  - Incluir controles básicos: **opacidad**, **escala/ajuste** y persistencia opcional en el estado de la topología (`topology.bgImage`).
+- **Verificación:**
+  - Cargar un plano PNG/JPG/SVG, mover/hacer zoom en Topología y comprobar que los racks mantienen su posición relativa sobre el mapa y que se puede ajustar la opacidad o limpiar la imagen.
+  - Validar que no afecte el rendimiento de las animaciones a 60 FPS ni los patrones `dots`/`grid`/`hexagon`.
+
+### M-51 · Vista detallada de equipo en Vista Física (basada en datos)
+- **Objetivo:** Permitir abrir una vista ampliada de un solo equipo dentro de la Vista Física (doble clic o botón de detalle) que funcione para **todos** los tipos de equipos sin diseñar una pantalla distinta para cada modelo.
+- **Referencia visual:** [`propuesta_vista_equipo_generica.svg`](../doc_img/doc_svg/propuestas/propuesta_vista_equipo_generica.svg).
+- **Archivos involucrados:** `js/store.js`, `js/ui/faceplates.js`, `js/ui/rack.js`, `js/ui/modals/CableModal.js`, `css/components/faceplates.css` y `css/components/modals.css`.
+- **Cambio:**
+  - Separar estrictamente datos y presentación: la vista consume `store.getDevicePorts(deviceId)` (nombre, `side: 'front'|'rear'`, tipo de conector `RJ45`/`SFP`/`C13`/`C14`/`C19`/`PSU`, `kind: 'data'|'power'` e `isOccupied`). Si los puertos de un equipo cambian (ej. 24 → 48, añadir SFP+ o tomas eléctricas, mover de frontal a trasero), la vista se adapta automáticamente sin tocar el diseño.
+  - Construir un motor único con 3 bloques SVG reutilizables (RJ45 con auto-filas, Fibra/SFP+, y Eléctrico ámbar de M-49), más una capa decorativa opcional solo para los tipos más comunes (`switch`, `server`, `ups`, `pdu`).
+  - Encabezado con `← Volver al rack`, datos clave (U, IP, W) y conmutador **`Front | Rear | Both`**.
+  - Colores de estado Libre/Ocupado (M-48), *tooltip* con equipo par y acciones directas por puerto (conectar, editar, desconectar, ir al equipo par).
+  - Tabla única inferior con filtros (`Todos | Libres | Ocupados | Datos | Eléctrico`) y barra de carga en Watts cuando el equipo es `UPS`/`PDU`.
+- **Verificación:**
+  - Probar la vista con un Switch, un Servidor, un UPS/PDU y un equipo personalizado.
+  - Confirmar que al agregar/quitar/renombrar un puerto o cambiar su cara (`front`/`rear`) la vista se actualiza sola sin romper el layout.

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rack-designer-next-cache-v55';
+const CACHE_NAME = 'rack-designer-next-cache-v56';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

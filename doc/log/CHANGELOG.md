@@ -1,3 +1,12 @@
+## [2026-12-21] Topología — Patrón de fondo «Isométrico (30°)» (`SW v55 → v56`)
+
+- **`index.html`:** añadida la opción `<option value="isometric">Isométrico (30°)</option>` en `#topo-pattern-select`.
+- **`js/ui/topology/TopologyRenderer.js`:** implementado `pattern === 'isometric'` como malla de **triángulos equiláteros exactos** (verticales + diagonales +30° y -30° coincidentes en todos los vértices, con líneas mayores cada 4 divisiones), respetando los temas oscuro, claro y sepia.
+- **`service-worker.js`:** `CACHE_NAME` incrementado a `rack-designer-next-cache-v56`.
+- **`memory-bank/activeContext.md`:** sincronizado con `v56`.
+- **`js/ui/rack.js`:** `syncFloorSectionWidth()` ahora incluye `#canvas-btn-add-rack` (cuando es visible y está en la primera fila) midiendo el ancho real (`maxRight - minLeft`) para alinear `.floor-section` al píxel con la fila superior (y volver a `280px` si `+Rack` salta a la segunda fila), y observa `#racks-area` con `ResizeObserver`.
+- **`js/main.js`:** `renderAll()` ahora ejecuta `syncFloorSectionWidth()` en cambios de `Zoom`/`Pan` cuando la vista física está activa.
+
 ## [2026-12-21] Topología — Corrección del patrón de fondo hexagonal (`SW v54 → v55`)
 
 - **`js/ui/topology/TopologyRenderer.js`:** en `pattern === 'hexagon'`, se rotó el ángulo de cada vértice en `- Math.PI / 6` (30°) para que la orientación *pointy-top* coincida con el espaciado de la grilla (`hexW = hr * Math.sqrt(3)`, `hexH = hr * 1.5`) y los hexágonos encajen sin solaparse.

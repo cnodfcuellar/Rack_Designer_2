@@ -278,6 +278,9 @@ function _executeRenderAll(events) {
   // 1. Zoom / Pan
   if (hasZoomChange) {
     updateZoomLabel();
+    if (activeView === 'physical' && typeof syncFloorSectionWidth === 'function') {
+      requestAnimationFrame(() => syncFloorSectionWidth());
+    }
   }
 
   // 2. Salas

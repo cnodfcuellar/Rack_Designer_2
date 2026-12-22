@@ -1,7 +1,7 @@
 # Active Context
 
 ## Current Work Focus
-Se implementó con éxito **`M-25A: Responsive Laptop & Modo Móvil Integral (Drawers, Bottom Sheet, Filtro Lupa, Scroll Horizontal y Modales Opacos)`**, y tras la alineación del runner web, el Grupo 26 de paridad y el Grupo 27 de sincronización de memoria, la suite de integridad está en **391/391 pruebas web ejecutadas + 401/401 CLI (27 grupos, 0 fallos)**. Paridad de messages: 0 únicas en ambos sentidos. Service Worker actual: **`rack-designer-next-cache-v55`**.
+Se implementó con éxito **`M-25A: Responsive Laptop & Modo Móvil Integral (Drawers, Bottom Sheet, Filtro Lupa, Scroll Horizontal y Modales Opacos)`**, y tras la alineación del runner web, el Grupo 26 de paridad y el Grupo 27 de sincronización de memoria, la suite de integridad está en **391/391 pruebas web ejecutadas + 401/401 CLI (27 grupos, 0 fallos)**. Paridad de messages: 0 únicas en ambos sentidos. Service Worker actual: **`rack-designer-next-cache-v56`**.
 
 El sistema cuenta ahora con:
 - Off-Canvas Drawers para Catálogo (`#sidebar`) e Inspector (`#right-panel`) con backdrop oscuro (`#mobile-overlay`) y jerarquía de capas optimizada (`z-index: 10000`).
@@ -13,6 +13,7 @@ El sistema cuenta ahora con:
 El ciclo activo de propuestas de mejora (`mejoras.md`) ha sido formalmente concluido y archivado en [`doc/doc_md/historico/mejoras_archivadas.md`](../doc/doc_md/historico/mejoras_archivadas.md). El archivo activo de la raíz ha sido eliminado y se retiraron las reglas de recordatorio automático en `.agents/AGENTS.md`.
 
 ## Recent Changes (Octubre–Diciembre 2026)
+- **[2026-12-21] Topología — Nuevo patrón de fondo «Isométrico (30°)» (SW v55 → v56):** Añadida la opción `isometric` en `index.html` (`#topo-pattern-select`) y su trazado en `js/ui/topology/TopologyRenderer.js` con líneas a ±30° en un solo `stroke()` para alinear con los skins isométricos de `assets/img/`.
 - **[2026-12-21] Topología — Corregido fondo hexagonal (SW v54 → v55):** En `js/ui/topology/TopologyRenderer.js`, se rotó el ángulo de los vértices en `- Math.PI / 6` (30°) para alinear la orientación *pointy-top* con la grilla `hexW/hexH` y lograr teselado tipo panal sin solapamientos.
 - **[2026-12-21] Gobernanza & Calidad — GRUPO 27 (sincronización automática de `memory-bank/`):** Añadido checklist concreto en `.agents/AGENTS.md` y 2 verificaciones en `tests/integrity_check.cjs` (`CACHE_NAME` y conteo de `<script src=` en `index.html`). Suite CLI en **401/401 (27 grupos)**.
 - **[2026-12-12] Calidad — Runner web alineado con CLI (390→391 ejecutadas):** Eliminados 7 guards condicionales en `tests/index.html` (M-Cat, M-36 y Doble Cara) para que siempre se ejecuten. Estado verificado: CLI **399/399** (26 grupos, incluye Grupo 26 de paridad), paridad de messages sin diferencias.

@@ -1031,15 +1031,16 @@ function syncFloorSectionWidth() {
 
   if (racksArea) {
     const all = Array.from(
-      racksArea.querySelectorAll('.rack-wrapper:not(#canvas-btn-add-rack)')
-    );
+      racksArea.querySelectorAll('.rack-wrapper')
+    ).filter(el => el.offsetWidth > 0);
     if (all.length > 0) {
-      // Detectar cuántos racks hay en la primera fila usando offsetTop.
-      // El flex-wrap reorganiza los racks según el zoom activo,
-      // y offsetTop refleja correctamente esa disposición.
+      // Detectar cuántos elementos (racks y +Rack si está visible en la misma fila)
+      // comparten la primera fila usando offsetTop.
       const firstRowTop = all[0].offsetTop;
-      const firstRowCount = all.filter(r => r.offsetTop === firstRowTop).length;
-      finalW = firstRowCount * RACK_W + (firstRowCount - 1) * RACK_GAP;
+      const firstRow = all.filter(r => r.offsetTop === firstRowTop);
+      const minLeft = Math.min(...firstRow.map(el => el.offsetLeft));
+      const maxRight = Math.max(...firstRow.map(el => el.offsetLeft + el.offsetWidth));
+      finalW = maxRight - minLeft;
     } else {
       finalW = MIN_W;
     }
@@ -1051,6 +1052,20 @@ function syncFloorSectionWidth() {
   floorSection.style.minWidth = finalW + 'px';
   floorSection.style.width    = finalW + 'px';
   floorSection.style.maxWidth = finalW + 'px';
+
+  // Observar cambios de tamaño del contenedor físico (zoom, colapso de paneles, resize)
+  if (typeof ResizeObserver !== 'undefined' && racksArea && window._observedRacksArea !== racksArea) {
+    if (window._floorResizeObserver) {
+      window._floorResizeObserver.disconnect();
+    }
+    window._floorResizeObserver = new ResizeObserver(() => {
+      if (document.getElementById('view-physical')?.classList.contains('active')) {
+        requestAnimationFrame(() => syncFloorSectionWidth());
+      }
+    });
+    window._floorResizeObserver.observe(racksArea);
+    window._observedRacksArea = racksArea;
+  }
 }
 window.syncFloorSectionWidth = syncFloorSectionWidth;
 
